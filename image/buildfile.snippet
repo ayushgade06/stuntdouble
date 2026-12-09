@@ -1,0 +1,31 @@
+# StuntDouble boot integration for a QNX SDP 8.0 image (plan §17.3 #10, §21 M8).
+# Two parts, for mkqnximage's snippet mechanism (see mkqnximage.md); also usable in a hand-written buildfile.
+# Paths below assume the repo at $SD_REPO and a CMake build in $SD_REPO/build-qnx-x86_64 (scripts/build-target.sh).
+# SPDX-License-Identifier: Apache-2.0
+
+# ---------------------------------------------------------------------------------------------------------
+# PART 1 -> local/snippets/data_files.custom   (mkqnx6fsimg buildfile format; paths are relative to /data)
+# The binaries live on the writable data partition so scripts/deploy.sh can replace them with scp; the SUT
+# allowlist (-s) and the host's `sd take run --sut` use the same /data/stuntdouble/bin paths.
+# ---------------------------------------------------------------------------------------------------------
+[uid=0 gid=0 perms=0755] stuntdouble/bin/sdd=${SD_REPO}/build-qnx-x86_64/sdd
+[uid=0 gid=0 perms=0755] stuntdouble/bin/sdctl=${SD_REPO}/build-qnx-x86_64/sdctl
+[uid=0 gid=0 perms=0755] stuntdouble/bin/aebd=${SD_REPO}/build-qnx-x86_64/aebd
+[uid=0 gid=0 perms=0755] stuntdouble/bin/aebd-bug=${SD_REPO}/build-qnx-x86_64/aebd-bug
+[uid=0 gid=0 perms=0755] stuntdouble/bin/tiltalarm=${SD_REPO}/build-qnx-x86_64/tiltalarm
+[uid=0 gid=0 perms=0755] stuntdouble/bin/tiltalarm-bug=${SD_REPO}/build-qnx-x86_64/tiltalarm-bug
+[uid=0 gid=0 perms=0755] stuntdouble/bin/dev_smoke=${SD_REPO}/build-qnx-x86_64/dev_smoke
+# 32-byte bridge token (64 hex chars), generated per image by mkqnximage.md step 2; root-only.
+[uid=0 gid=0 perms=0600] stuntdouble/token=${SD_REPO}/image/local-token.txt
+
+# ---------------------------------------------------------------------------------------------------------
+# PART 2 -> local/snippets/post_start.custom   (ksh commands run at the end of startup)
+# ---------------------------------------------------------------------------------------------------------
+# SD=/data/stuntdouble/bin
+# SDD_ARGS="-t /data/stuntdouble/token -P 60 -a can0=/dev/can0 -a imu0=/dev/imu0 \
+#   -s $SD/aebd -s $SD/aebd-bug -s $SD/tiltalarm -s $SD/tiltalarm-bug"
+# # Image built with a security policy (mkqnximage --policy=...): launch sdd with its secpol type.
+# # Image without a policy: set SD_ON="".
+# SD_ON="on -T sdd_t"
+# $SD_ON $SD/sdd $SDD_ARGS &
+# waitfor /dev/stuntdouble/ctl 5 && echo "StuntDouble sdd ready on :7357"

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="stuntdouble:aeb-highway" tests="4" failures="1" errors="0">
+  <testcase classname="stuntdouble.aeb-highway" name="R1_brake_response"><failure message="BIAS can0 0x120 +15 on radar_distance @ 14.38s for 120 ms">sd take run aeb-highway-r1-brake-response-0168ef --target sim --sut /data/stuntdouble/bin/aebd-bug --seed 4386711334643511558
+repro 10/10</failure></testcase>
+  <testcase classname="stuntdouble.aeb-highway" name="R2_full_brake"></testcase>
+  <testcase classname="stuntdouble.aeb-highway" name="R3_brake_heartbeat"></testcase>
+  <testcase classname="stuntdouble.aeb-highway" name="R4_brake_range"></testcase>
+</testsuite>

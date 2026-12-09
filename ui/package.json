@@ -1,0 +1,28 @@
+{
+  "name": "stuntdouble-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "test": "node --experimental-strip-types src/selfcheck.ts"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5",
+    "@fontsource/ibm-plex-mono": "^5",
+    "@fontsource/ibm-plex-sans": "^5",
+    "lucide-react": "^1.89.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "uplot": "^1.6"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^5.8",
+    "vite": "^8.4.2"
+  }
+}

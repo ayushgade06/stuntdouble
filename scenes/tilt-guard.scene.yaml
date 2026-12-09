@@ -1,0 +1,23 @@
+# Robotics: a platform tilts to 42° at t=6 s; tiltalarm must raise its alarm. Physics-generated.
+name: tilt-guard
+description: A platform rolls to 42° at 20°/s from t=6 s, holds 3 s, and returns. tiltalarm must alarm above 30°.
+duration_s: 14
+seed: 3
+source:
+  generator: tilt
+  params: { tilt_at_s: 6, peak_deg: 42, rate_dps: 20, hold_s: 3 }
+channels: { can0: can, imu0: imu }
+signals:
+  imu_ay:      { imu: ay }
+  imu_az:      { imu: az }
+  alarm:       { can_tx: 0x300, start_bit: 0, len: 8 }
+  true_roll:   { truth: roll_deg }
+sut: { path: /data/stuntdouble/bin/tiltalarm, prio: 40, spec: specs/tiltalarm.md }
+properties:
+  - { name: T1_tilt_alarm, type: response, trigger: "true_roll > 30", expect: "alarm >= 1", within_ms: 200 }
+  - { name: T2_alarm_heartbeat, type: max_gap, source: { can_tx: 0x300 }, gap_ms: 150, after_ms: 500 }
+stunts: []
+search_space:
+  types: [drop, stuck, noise, bias, skew]
+  window_ms: [5000, 10000]
+  duration_ms: [20, 1500]

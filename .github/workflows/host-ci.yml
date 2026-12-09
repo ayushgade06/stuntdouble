@@ -1,0 +1,23 @@
+name: host-ci
+on: [push, pull_request]
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: C core build and unit tests
+        run: make -C target lib test
+      - name: C golden reel test
+        run: ./target/build-host/test_reel scenes/golden/min.reel
+      - uses: astral-sh/setup-uv@v5
+      - name: Python tests
+        run: cd host && uv sync && uv run pytest -q
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm --prefix ui ci
+      - run: npm --prefix ui test
+      - run: npm --prefix ui run build

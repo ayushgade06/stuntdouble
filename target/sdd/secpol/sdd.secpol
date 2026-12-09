@@ -1,0 +1,37 @@
+# QNX OS 8.0 security policy for StuntDouble (plan §17.3 #9, §21 M8).
+# Compile with secpolcompile and build into the image (see image/mkqnximage.md); start sdd with its type:
+#   on -T sdd_t /usr/bin/sdd ...
+# Workflow: generate a baseline with secpolgenerate (learning mode) during a full take, diff it against this
+# file, keep this file as the tightened, reviewed version.
+# STATUS: hand-written from the 8.0 "Security policy language" reference; pending validation with
+# secpolcompile on a licensed SDP.
+# SPDX-License-Identifier: Apache-2.0
+
+type sdd_t;      # the daemon
+type sut_t;      # every system under test sdd spawns (aebd, tiltalarm, ...)
+
+# --- sdd -----------------------------------------------------------------------------------------------
+# Abilities sdd uses. pathspace and high_resolution_timer are needed only during init: main.c then denies and
+# locks every ability except spawn/connection/prot_exec with procmgr_ability().
+allow sdd_t self:ability {
+    pathspace               # resmgr_attach() of the device nodes and aliases
+    high_resolution_timer   # timer tolerance below the tick for the player timer
+    spawn                   # posix_spawn() of the allowlisted SUT
+    connection              # select()/poll() notification pulses to clients under other user IDs
+    prot_exec
+};
+
+# The only paths sdd may attach: its own nodes and the aliases used by unmodified SUTs.
+allow_attach sdd_t /dev/stuntdouble/can0;
+allow_attach sdd_t /dev/stuntdouble/imu0;
+allow_attach sdd_t /dev/stuntdouble/ctl;
+allow_attach sdd_t /dev/can0;
+allow_attach sdd_t /dev/imu0;
+
+# Children spawned by sdd run as sut_t (no abilities beyond the unprivileged defaults).
+default_spawn_type sdd_t sut_t;
+
+# --- SUTs ----------------------------------------------------------------------------------------------
+# A SUT may talk to sdd's device nodes. It may not attach paths, so it cannot impersonate a device:
+# a resmgr_attach() from sut_t fails with EPERM (the F12 "denied action" demonstration).
+allow sut_t sdd_t:channel connect;

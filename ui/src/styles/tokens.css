@@ -1,0 +1,63 @@
+/* Design tokens — "a film set at night" (§20). Accents carry meaning; neutrals do the rest. */
+:root {
+  /* surfaces */
+  --bg: #0f0f10;
+  --bg-sunk: #0a0a0b;
+  --panel: #18181b;
+  --panel-2: #1e1e22;
+  --panel-3: #26262b;
+  --line: #2a2a30;
+  --line-strong: #3b3b42;
+
+  /* text (all ≥ 4.5:1 on --panel) */
+  --text: #ededed;
+  --text-2: #b4b4bc;
+  --text-3: #8e8e97;
+
+  /* meaning */
+  --hazard: #ffc400; /* stunts */
+  --cut: #ff3b30;    /* violations */
+  --take: #2bd576;   /* pass */
+  --on-accent: #0b0b0c;
+  --hazard-dim: rgb(255 196 0 / 0.1);
+  --cut-dim: rgb(255 59 48 / 0.12);
+  --take-dim: rgb(43 213 118 / 0.1);
+
+  /* signals on the timeline */
+  --sig-truth: #8e8e97;
+  --sig-sensed: #ededed;
+  --sig-alt: #9cc3ff;
+
+  /* type */
+  --f-ui: 'IBM Plex Sans', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+  --f-head: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 15px;
+  --fs-xl: 20px;
+  --fs-2xl: 28px;
+  --fs-3xl: 40px;
+
+  /* shape & space */
+  --r1: 2px;
+  --r2: 4px;
+  --r3: 6px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --rail-w: 212px;
+  --drawer-w: 360px;
+  --gutter: 64px; /* timeline y-axis width; HTML lanes align to it */
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px #ededed;
+
+  /* patterns */
+  --hazard-stripes: repeating-linear-gradient(-45deg, var(--hazard) 0 7px, #000 7px 14px);
+  --clapstick: repeating-linear-gradient(-60deg, #ededed 0 16px, #0f0f10 16px 32px);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

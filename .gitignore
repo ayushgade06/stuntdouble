@@ -1,0 +1,28 @@
+# secrets
+.env
+*.lic
+*.key
+# QNX artifacts and licensed SDP (never committed)
+*.ifs
+*.qcow2
+qnxsdp*/
+qnx800/
+.qnx/
+# build outputs
+target/build-host/
+target/build-*/
+build/
+.toolchain-mingw64
+# python / node
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+*.tsbuildinfo
+# local
+.scratch_*.py
+HACKATHON_PROJECT_PLAN.md
+image/local-token.txt
+*token*.txt
+build-qnx-*/
+host/stuntdouble/static/
