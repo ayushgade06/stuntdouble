@@ -38,6 +38,12 @@ in this repo shows it working.
 - Stunt Coordinator finished with budget left after one finding → prompt requires using the budget.
 - Pacing slowed engine-owned minimize/verify takes → pacing applies only to watched takes (D-009).
 
+## Deployment
+
+Read-only web replay live at https://stuntdouble-one.vercel.app (Vercel, static). Verified 2026-12-09: campaign, 4 Cuts, take charts, report
+and takes list render from the deployed snapshot; the CLI's `.env.local` token is not served (404). Redeploy:
+`SD_HOME=<recorded home> scripts/deploy-web.sh`.
+
 ## Open items (need a human or a licence)
 
 1. QNX SDP 8.0 + Linux host: build `sdd` with `qcc`, boot the QEMU image, run `dev_smoke` and `hil-smoke.sh all`,

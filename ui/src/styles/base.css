@@ -194,3 +194,13 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }
+
+.replay-banner {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline;
+  padding: 7px 16px;
+  background: var(--hazard); color: var(--on-accent);
+  font-size: var(--fs-sm);
+}
+.replay-banner b { font-family: var(--f-head); letter-spacing: 0.08em; font-size: var(--fs-md); }
+.replay-banner code { background: rgb(0 0 0 / 0.12); padding: 0 4px; border-radius: 3px; }

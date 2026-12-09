@@ -18,7 +18,22 @@ export class ApiError extends Error {
   }
 }
 
+/** Read-only web replay build (VITE_REPLAY=1): GETs read static snapshots of real host responses
+ * (scripts/export-replay.py); anything that would change state is refused. */
+export const REPLAY = import.meta.env.VITE_REPLAY === '1'
+const REPLAY_ERR = () => new ApiError(0, 'E_REPLAY', 'This is a read-only replay of a recorded campaign.', 'Clone the repo and run `sd serve` to shoot your own takes.')
+const replayPath = (path: string) => {
+  const [p, qs] = path.split('?')
+  const fmt = new URLSearchParams(qs).get('format')
+  if (fmt) return `replay${p.replace(/^\/api/, '')}.${fmt === 'junit' ? 'xml' : fmt}`
+  return `replay${p.replace(/^\/api/, '')}.json`
+}
+
 async function req<T>(method: string, path: string, body?: unknown): Promise<T> {
+  if (REPLAY) {
+    if (method !== 'GET') throw REPLAY_ERR()
+    path = replayPath(path)
+  }
   let res: Response
   try {
     res = await fetch(path, {
@@ -49,6 +64,7 @@ async function req<T>(method: string, path: string, body?: unknown): Promise<T> 
 }
 
 async function text(path: string): Promise<string> {
+  if (REPLAY) path = replayPath(path)
   let res: Response
   try { res = await fetch(path) } catch {
     throw new ApiError(0, 'E_NET', 'Cannot reach the StuntDouble host.', 'Start it with `sd serve`, then retry.')
@@ -93,7 +109,10 @@ export const api = {
   reportMd: (id: string) => text(`/api/campaigns/${enc(id)}/report?format=md`),
 }
 
-export const reportUrl = (id: string, format: 'md' | 'json' | 'junit') => `/api/campaigns/${enc(id)}/report?format=${format}`
+export const reportUrl = (id: string, format: 'md' | 'json' | 'junit') => {
+  const u = `/api/campaigns/${enc(id)}/report?format=${format}`
+  return REPLAY ? replayPath(u) : u
+}
 export const takeEventsUrl = (id: string) => `/api/takes/${enc(id)}/events`
 export const campaignEventsUrl = (id: string) => `/api/campaigns/${enc(id)}/events`
 
@@ -108,6 +127,14 @@ export function subscribe(
   handlers: Record<string, (data: any) => void>, // eslint-disable-line @typescript-eslint/no-explicit-any
   onDrop: () => void,
 ): () => void {
+  if (REPLAY) {
+    // The recorded event log, dispatched in order — same as the host replaying history to a late subscriber.
+    let closed = false
+    fetch(replayPath(url)).then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((evs: { event: string; data: unknown }[]) => { for (const e of evs) if (!closed) handlers[e.event]?.(e.data) })
+      .catch(() => { if (!closed) onDrop() })
+    return () => { closed = true }
+  }
   const es = new EventSource(url)
   let closed = false
   const close = () => { closed = true; es.close() }

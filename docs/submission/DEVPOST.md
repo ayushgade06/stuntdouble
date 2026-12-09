@@ -3,6 +3,7 @@
 **Category:** Developer Tooling & Host Tools
 **Tagline (≤ 200 chars):** HIL testing for QNX 8.0 without the hardware: replay sensors and CAN into your unmodified app, let an AI stunt coordinator hunt for failures, get the minimal reproducible Cut.
 **Built with:** QNX SDP 8.0, C11, resource managers, Python, FastAPI, React, TypeScript, uPlot, Claude (Anthropic API), SQLite
+**Try it (read-only web replay of a recorded session):** https://stuntdouble-one.vercel.app/#/campaigns/c_ad7371cd5c46
 **Repo:** `<public GitHub URL>` · **Video:** `<YouTube URL>` · **Codelab:** `<repo URL>/blob/main/docs/codelab/fake-a-sensor.md`
 
 ---

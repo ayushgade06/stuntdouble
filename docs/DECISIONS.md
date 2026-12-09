@@ -64,3 +64,11 @@ Per the Everywhere licence guidance in the plan (§15.6) we publish only tool me
 player, repro rates, takes-to-first-failure), labelled with the platform, and never QNX-vs-other-OS comparisons.
 Whether tool timing stats may be shown has not been confirmed with QNX yet — **open item** before publishing any
 lateness numbers from a real target.
+
+## D-012 — The web deployment is a labelled, read-only replay
+StuntDouble is a localhost tool: a take holds a TCP session to a target for its whole length, campaigns run for
+minutes, and the simulator calls the native C core. None of that fits Vercel functions. So Vercel serves the same UI
+built with `--mode replay`, reading static JSON that `scripts/export-replay.py` captures from the real FastAPI app over
+a recorded SD_HOME (nothing synthesised; local paths scrubbed). State-changing calls return `E_REPLAY`, the campaign
+event log is replayed in order like a late SSE subscriber, and a banner on every screen says it is a recorded replay
+from the simulated target. The local build strips the replay code out entirely.

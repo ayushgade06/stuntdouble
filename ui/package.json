@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:replay": "tsc -b && vite build --mode replay && node -e \"require('fs').cpSync('replay-public','dist-replay',{recursive:true})\"",
     "typecheck": "tsc -b",
     "test": "node --experimental-strip-types src/selfcheck.ts"
   },

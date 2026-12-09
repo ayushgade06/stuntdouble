@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api, HealthCtx } from './api'
+import { api, HealthCtx, REPLAY } from './api'
 import type { Health } from './types'
 import { useRoute } from './router'
 import { Rail } from './components/Rail'
@@ -38,7 +38,15 @@ export function App() {
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
       <div className="shell">
         <Rail section={section ?? ''} />
-        <main id="main" className="stage" tabIndex={-1}>{screen}</main>
+        <main id="main" className="stage" tabIndex={-1}>
+          {REPLAY && (
+            <div className="replay-banner" role="note">
+              <b>RECORDED REPLAY · READ-ONLY</b>
+              <span>A real recorded session: one agent campaign (101 takes) plus its Cuts re-run against the fixed build, shot on the host simulator in virtual time, not QNX hardware. Run <code>sd serve</code> locally to shoot your own.</span>
+            </div>
+          )}
+          {screen}
+        </main>
       </div>
     </HealthCtx.Provider>
   )

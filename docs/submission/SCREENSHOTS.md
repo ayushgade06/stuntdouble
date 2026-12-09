@@ -12,3 +12,5 @@ http://127.0.0.1:8357.
 6. [ ] **Terminal**: `sd campaign run … --strategy agent` output (`docs/demo/agent-campaign.txt`).
 7. [ ] **QNX target terminal** (`pidin`, `ls /dev/stuntdouble`) and **System Profiler / traceprinter** with STUNTDOUBLE events — only once run on a real target.
 8. [ ] **Evidence map** table from `docs/QNX_EVIDENCE.md`.
+
+Tip: every screen except "start a campaign" can also be captured from the web replay at https://stuntdouble-one.vercel.app (it shows a RECORDED REPLAY banner; crop it or use the local UI for clean shots).

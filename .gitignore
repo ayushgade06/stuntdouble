@@ -26,3 +26,6 @@ image/local-token.txt
 *token*.txt
 build-qnx-*/
 host/stuntdouble/static/
+ui/replay-public/
+ui/dist-replay/
+.vercel

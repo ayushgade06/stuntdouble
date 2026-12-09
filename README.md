@@ -2,6 +2,8 @@
 
 **Hardware-in-the-loop testing for QNX 8.0, without the hardware. Let the AI do the dangerous stunts.**
 
+**Web replay:** [stuntdouble-one.vercel.app](https://stuntdouble-one.vercel.app/#/campaigns/c_ad7371cd5c46): the real Stunt Board UI showing one recorded session (read-only, simulated target). To shoot your own takes, run it locally (Quickstart).
+
 StuntDouble replays sensor and CAN data into your **unmodified** QNX application through real resource-manager
 device paths (`/dev/can0`, `/dev/imu0`), injects faults *below* the application ("stunts": a frozen radar,
 dropped frames, a delayed bus, bit flips, noise, bias, floods, clock skew), and checks your requirements against
@@ -43,6 +45,7 @@ SUT needs no test hooks, and because every random choice is seeded, every take r
 | Portable C core (reel, fault engine, oracle, stats, sim loop) | **Done, tested**: `make -C target test` (C unit tests, golden reel shared with Python) |
 | Host (scene compiler, generators, bridge, campaign, AI coordinator, ddmin, reports, REST/SSE API, CLI) | **Done, tested**: `uv run pytest` (27 tests, incl. real TCP + C engine integration) |
 | Stunt Board UI | **Done**, exercised in Chrome against the live API |
+| Web replay on Vercel | **Live** at [stuntdouble-one.vercel.app](https://stuntdouble-one.vercel.app): a static snapshot of real host API responses from one recorded session (`scripts/deploy-web.sh`). Read-only: the live tool needs long-lived target sockets and the native C core, so it cannot run on serverless (D-012) |
 | QNX daemon `sdd`, `sdctl`, QNX mains for `aebd`/`tiltalarm`, CMake toolchains, buildfile, secpol, HIL scripts | **Written against the QNX 8.0 docs, not yet compiled or run on QNX.** No QNX SDP licence was available on the build machine. See [`docs/QNX_EVIDENCE.md`](docs/QNX_EVIDENCE.md): every "captured output" cell says *pending* |
 | Simulated target | Same protocol, same C fault engine / oracle / SUT logic, **virtual time**. Clearly labelled in the CLI, UI and reports. It demonstrates the search; it makes no real-time claims |
 
@@ -140,7 +143,7 @@ host/     Python: sd CLI, FastAPI server, campaign engine, Stunt Coordinator, si
 ui/       Stunt Board (React + TypeScript + Vite + uPlot)
 scenes/   demo scenes, SUT specs, golden reel
 image/    QNX buildfile snippet, mkqnximage guide, QEMU launcher
-scripts/  build, deploy, HIL smoke suite
+scripts/  build, deploy (QNX target + web replay), HIL smoke suite
 docs/     ARCHITECTURE, PROTOCOL, REEL_FORMAT, API, QNX_EVIDENCE, DECISIONS, PROGRESS, codelab/, demo/
 ```
 
