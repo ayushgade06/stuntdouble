@@ -1,0 +1,96 @@
+# The Cut — found by StuntDouble campaign c_ad7371cd5c46 (agent) on target sim (simulated, virtual time).
+# Violates R1_brake_response; reproduced 10/10 with SUT /data/stuntdouble/bin/aebd-bug, take seed 8388262126954591330.
+# Minimal stunts: DELAY can0 0x120 125 ms @ 14.38s for 120 ms
+name: aeb-highway
+description: Ego at 80 km/h follows a lead car 45 m ahead that brakes at 6 m/s² at t=12 s.
+duration_s: 20
+seed: 42
+source:
+  generator: drive
+  params:
+    ego_kmh: 80
+    lead_decel_mps2: 6.0
+    gap_m: 45
+    brake_at_s: 12
+channels:
+  can0: can
+  imu0: imu
+signals:
+  radar_distance:
+    can_rx: 0x120
+    start_bit: 0
+    len: 16
+    scale: 0.01
+  radar_rel_speed:
+    can_rx: 0x120
+    start_bit: 16
+    len: 16
+    scale: 0.01
+    signed: true
+  radar_counter:
+    can_rx: 0x120
+    start_bit: 32
+    len: 8
+  wheel_speed:
+    can_rx: 0x130
+    start_bit: 0
+    len: 16
+    scale: 0.01
+  imu_ax:
+    imu: ax
+  brake:
+    can_tx: 0x220
+    start_bit: 0
+    len: 8
+    scale: 0.004
+  true_distance:
+    truth: distance
+  true_ttc:
+    truth: ttc
+sut:
+  path: /data/stuntdouble/bin/aebd
+  prio: 40
+  spec: specs/aebd.md
+properties:
+- name: R1_brake_response
+  type: response
+  trigger: true_ttc < 2.0
+  expect: brake >= 0.4
+  within_ms: 150
+- name: R2_full_brake
+  type: response
+  trigger: true_ttc < 1.2
+  expect: brake >= 0.9
+  within_ms: 150
+- name: R3_brake_heartbeat
+  type: max_gap
+  source:
+    can_tx: 0x220
+  gap_ms: 100
+  after_ms: 500
+- name: R4_brake_range
+  type: bound
+  signal: brake
+  min: 0
+  max: 1
+stunts:
+- type: delay
+  channel: can0
+  can_id: 0x120
+  start_ms: 14380.0
+  duration_ms: 120.0
+  delay_ms: 125.0
+search_space:
+  types:
+  - drop
+  - stuck
+  - noise
+  - delay
+  - bitflip
+  - bias
+  window_ms:
+  - 8000
+  - 16000
+  duration_ms:
+  - 10
+  - 1000

@@ -46,7 +46,7 @@ SUT needs no test hooks, and because every random choice is seeded, every take r
 | Host (scene compiler, generators, bridge, campaign, AI coordinator, ddmin, reports, REST/SSE API, CLI) | **Done, tested**: `uv run pytest` (27 tests, incl. real TCP + C engine integration) |
 | Stunt Board UI | **Done**, exercised in Chrome against the live API |
 | Web replay on Vercel | **Live** at [stuntdouble-one.vercel.app](https://stuntdouble-one.vercel.app): a static snapshot of real host API responses from one recorded session (`scripts/deploy-web.sh`). Read-only: the live tool needs long-lived target sockets and the native C core, so it cannot run on serverless (D-012) |
-| QNX daemon `sdd`, `sdctl`, QNX mains for `aebd`/`tiltalarm`, CMake toolchains, buildfile, secpol, HIL scripts | **Written against the QNX 8.0 docs, not yet compiled or run on QNX.** No QNX SDP licence was available on the build machine. See [`docs/QNX_EVIDENCE.md`](docs/QNX_EVIDENCE.md): every "captured output" cell says *pending* |
+| QNX daemon `sdd`, `sdctl`, QNX mains for `aebd`/`tiltalarm`, CMake toolchains, buildfile, secpol, HIL scripts | **Compiles with QNX SDP 8.0 `qcc` for x86_64 and aarch64le (0 errors); not yet run on QNX** (no target booted). See [`docs/QNX_EVIDENCE.md`](docs/QNX_EVIDENCE.md): every "captured output" cell says *pending* |
 | Simulated target | Same protocol, same C fault engine / oracle / SUT logic, **virtual time**. Clearly labelled in the CLI, UI and reports. It demonstrates the search; it makes no real-time claims |
 
 Every number in this README and in `docs/demo/` comes from the simulated target unless it says otherwise.

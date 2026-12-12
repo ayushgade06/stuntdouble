@@ -29,3 +29,12 @@ host/stuntdouble/static/
 ui/replay-public/
 ui/dist-replay/
 .vercel
+
+# demo video build artefacts
+demo-video/project/film/node_modules/
+demo-video/project/film/out/
+demo-video/project/film/capture/refs*/
+demo-video/project/sdhome/
+
+# rendered videos (too large for git; on YouTube)
+demo-video/exports/*.mp4

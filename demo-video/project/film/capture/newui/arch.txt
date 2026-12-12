@@ -1,0 +1,156 @@
+Skip to content
+StuntDouble
+Real-time testing workbench
+Workbench
+Overview
+Scenes
+Campaigns
+1
+Takes
+The Cuts
+4
+Evidence
+Benchmark
+Learn
+Architecture
+Codelab: Fake a sensor
+System
+Targets
+Host
+v0.1.0
+Coordinator:
+claude-sonnet-5-5
+Simulator: built
+Architecture
+Live host
+Simulated target
+Jump to…
+Ctrl K
+Learn
+Architecture
+How StuntDouble works
+
+The application and the OS stay real; only the world is faked. Faults are injected in the resource manager, below the application, so the SUT needs no test hooks. Select a component to see what it does and where it lives.
+
+Host · Linux, Windows or macOS · Python
+QNX 8.0 target · QEMU x86_64 or Raspberry Pi 5
+reel
+proposes · reads results
+reel + go · TCP 7357
+read() / select()
+TX frames
+truth records
+events
+new failure
+same protocol
+Recorded data
+physics, candump, CSV
+Scene
+YAML, validated
+Reel
+compiled binary
+Stunt Coordinator
+Claude, bounded
+Campaign engine
+baseline, search
+Bridge client
+JSON lines, TCP
+ddmin + verify ×10
+deterministic
+The Cut
+scene YAML + cmd
+sdd daemon
+player + faults
+not yet on QNX
+Resource managers
+/dev/stuntdouble/*
+not yet on QNX
+Unmodified SUT
+aebd, SCHED_FIFO 40
+not yet on QNX
+Oracle
+reqs vs ground truth
+Verdict events
+PASS / CUT! per prop
+Simulated target (host, virtual time)
+same protocol, same C core: every published result so far
+implemented and tested
+written against the QNX 8.0 docs, not yet compiled on QNX
+AI: proposes only
+Implemented and tested
+Campaign engine
+
+Runs the baseline, spends the search budget (agent or seeded random), deduplicates failures, and hands each new one to the minimiser. Every take is stored in SQLite with its event log.
+
+Where it lives
+host/stuntdouble/campaign.py, core.py
+Recorded data
+Scene
+Reel
+Stunt Coordinator
+Campaign engine
+Bridge client
+ddmin + verify ×10
+The Cut
+sdd daemon
+Resource managers
+Unmodified SUT
+Oracle
+Verdict events
+Simulated target (host, virtual time)
+The lifecycle of a finding
+Each step links to where you can see it in this workbench.
+1
+Scene
+Describe the world in YAML.
+2
+Reel
+Compile it; upload to the target.
+3
+Campaign
+Spend a budget searching.
+4
+Stunts
+Inject faults below the SUT.
+5
+Takes
+Replay; the oracle judges.
+6
+Failure
+A requirement breaks: CUT!
+7
+Minimisation
+ddmin shrinks it, verifies ×10.
+8
+The Cut
+A regression test you can commit.
+How it uses QNX
+From the README
+
+Full map with file:line pointers and verification commands: docs/QNX_EVIDENCE.md.
+
+QNX mechanism	Where
+Resource managers (resmgr_attach, iofunc, OCB extension), device aliases /dev/can0, /dev/imu0	target/sdd/dev_ring.c, dev_can.c, dev_imu.c, main.c
+Deferred replies (_RESMGR_NOREPLY → MsgReply), io_unblock, io_notify for select()	target/sdd/dev_ring.c
+Priority inheritance through message passing	resmgr pool serving a SCHED_FIFO 40 SUT
+Timer pulses (timer_create + SIGEV_PULSE, TIMER_ABSTIME, high-resolution tolerance)	target/sdd/player.c
+ClockCycles() release-lateness histogram	target/sdd/player.c, target/common/stats.c
+devctl (__DIOF/__DION) control surface	target/sdd/sd_dcmd.h, dev_ctl.c, target/sdctl/
+SCHED_FIFO, runmask pinning, posix_spawn with sched attributes	target/sdd/player.c, sut.c
+procmgr_ability privilege drop, secpol policy	target/sdd/main.c, target/sdd/secpol/sdd.secpol
+TraceEvent user events (System Profiler), slog2	target/sdd/trace.c
+Buildfile / mkqnximage integration	image/
+
+Not used (removed in QNX 8.0): APS, HAM, PPS, Qnet, io-pkt.
+
+Status
+From the README
+Part	State
+Portable C core (reel, fault engine, oracle, stats, sim loop)	Done, tested: make -C target test (C unit tests, golden reel shared with Python)
+Host (scene compiler, generators, bridge, campaign, AI coordinator, ddmin, reports, REST/SSE API, CLI)	Done, tested: uv run pytest (27 tests, incl. real TCP + C engine integration)
+Stunt Board UI	Done, exercised in Chrome against the live API
+Web replay on Vercel	Live at stuntdouble-one.vercel.app: a static snapshot of real host API responses from one recorded session (scripts/deploy-web.sh). Read-only: the live tool needs long-lived target sockets and the native C core, so it cannot run on serverless (D-012)
+QNX daemon sdd, sdctl, QNX mains for aebd/tiltalarm, CMake toolchains, buildfile, secpol, HIL scripts	Written against the QNX 8.0 docs, not yet compiled or run on QNX. No QNX SDP licence was available on the build machine. See docs/QNX_EVIDENCE.md: every "captured output" cell says pending
+Simulated target	Same protocol, same C fault engine / oracle / SUT logic, virtual time. Clearly labelled in the CLI, UI and reports. It demonstrates the search; it makes no real-time claims
+
+Every number in this README and in docs/demo/ comes from the simulated target unless it says otherwise.

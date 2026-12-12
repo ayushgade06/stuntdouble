@@ -1,0 +1,26 @@
+Skip to content
+STUNTDOUBLE
+STUNT BOARD
+SET
+targets · call sheet
+SCENES
+scenarios
+CAMPAIGNS
+fault search
+TAKES
+every run
+Host v0.1.0
+Coordinator: claude-sonnet-5-5
+Simulator: available
+SCENARIOS · YAML ON THE HOST
+SCENES
+SCENE	SOURCE	LENGTH	CHANNELS	SIGNALS	PROPERTIES	SUT	FILE
+aeb-highway
+Ego at 80 km/h follows a lead car 45 m ahead that brakes at 6 m/s² at t=12 s.
+	PHYSICS-GENERATED	20.0 s	can0:can imu0:imu	8	R1_brake_response, R2_full_brake, R3_brake_heartbeat, R4_brake_range	/data/stuntdouble/bin/aebd	scenes/aeb-highway.scene.yaml
+aeb-urban
+Ego at 50 km/h; a car doing 30 km/h cuts in 20 m ahead at t=8 s, then brakes at t=9 s.
+	PHYSICS-GENERATED	14.0 s	can0:can imu0:imu	6	R1_brake_response, R2_full_brake, R3_brake_heartbeat, R4_brake_range	/data/stuntdouble/bin/aebd	scenes/aeb-urban.scene.yaml
+tilt-guard
+A platform rolls to 42° at 20°/s from t=6 s, holds 3 s, and returns. tiltalarm must alarm above 30°.
+	PHYSICS-GENERATED	14.0 s	can0:can imu0:imu	4	T1_tilt_alarm, T2_alarm_heartbeat	/data/stuntdouble/bin/tiltalarm	scenes/tilt-guard.scene.yaml

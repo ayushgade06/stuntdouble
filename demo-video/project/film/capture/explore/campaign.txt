@@ -1,0 +1,70 @@
+Skip to content
+STUNTDOUBLE
+STUNT BOARD
+SET
+targets · call sheet
+SCENES
+scenarios
+CAMPAIGNS
+fault search
+TAKES
+every run
+Host v0.1.0
+Coordinator: claude-sonnet-5-5
+Simulator: available
+CAMPAIGNS / C_3936C869EA4B
+SCENE aeb-highway · TAKES 00/12
+STRATEGY
+Stunt Coordinator · claude-sonnet-5-5
+ROLL
+sim SIMULATED TARGET · VIRTUAL TIME
+SEED
+7
+STARTED
+09 Dec, 22:35
+STATUS
+ROLLING
+ROLLING
+
+Rolling take 02 · 0 of 12 search takes done
+
+Stop
+SIMULATED TARGET · VIRTUAL TIME
+This campaign ran in the host simulator, not on QNX. Timing figures are virtual, not real-time measurements.
+CLOSING IN
+
+Worst margin per search take. Below zero is a CUT!
+
+R1_brake_response
+R2_full_brake
+R3_brake_heartbeat
+R4_brake_range
+0 · limit
++110 ms
+FILM STRIP
+Newest first · ↑↓ to move, Enter to open
+02
+SEARCH
+1 stunt
+Dropping radar frames 0x120 around TTC 2.0 delays brake onset, violating R1/R2.
+DROP
+can0·0x120
+00:13.800+700 ms
+ROLLING
+01
+BASELINE
+Baseline: no stunts.
+no stunts · baseline
+PASS
++110 ms
+R1_brake_response
+CLAUDE-SONNET-5-5
+STUNT COORDINATOR
+
+The Coordinator proposes where to look. The on-target oracle alone decides PASS or CUT!.
+
+T01
+PASS
+R3_brake_heartbeat +80 ms
+HYPOTHESIS · T02
+Dropping radar frames 0x120 around TTC 2.0 delays brake onset, violating R1/R2.

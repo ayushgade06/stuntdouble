@@ -65,8 +65,9 @@ counter) repairs three of them. The fourth, a radar that stays alive but lies by
 exactly the kind of finding a test engineer wants surfaced (`docs/demo/fix-check.md`).
 
 ## Challenges
-- **No QNX SDP licence on the build machine.** We wrote `sdd` against the QNX 8.0 documentation and kept every
-  mechanism in a file:line evidence map, but it has **not yet been compiled with `qcc` or run on QNX**. The demo
+- **No QNX target to run on.** We wrote `sdd` against the QNX 8.0 documentation and kept every mechanism in a
+  file:line evidence map. It now **compiles with QNX SDP 8.0's `qcc` for x86_64 and aarch64le with zero errors**,
+  but it has **not yet run on QNX**. The demo
   runs on a host simulator that speaks the same protocol and links the same C fault engine, oracle and SUT
   logic in virtual time. It is labelled "SIMULATED TARGET · VIRTUAL TIME" everywhere and makes no real-time
   claims. `scripts/hil-smoke.sh all` is the first thing to run with an SDP.

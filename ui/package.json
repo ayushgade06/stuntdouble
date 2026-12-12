@@ -6,15 +6,24 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:replay": "tsc -b && vite build --mode replay && node -e \"require('fs').cpSync('replay-public','dist-replay',{recursive:true})\"",
+    "build:replay": "tsc -b && vite build --mode replay",
     "typecheck": "tsc -b",
-    "test": "node --experimental-strip-types src/selfcheck.ts"
+    "test": "node --experimental-strip-types src/selfcheck.ts",
+    "dev:replay": "vite --mode replay"
   },
   "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-yaml": "^6.1.3",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
     "@fontsource/barlow-condensed": "^5",
     "@fontsource/ibm-plex-mono": "^5",
     "@fontsource/ibm-plex-sans": "^5",
+    "@lezer/highlight": "^1.2.5",
+    "cmdk": "^1.1.1",
     "lucide-react": "^1.89.0",
+    "radix-ui": "^1.8.4",
     "react": "^19",
     "react-dom": "^19",
     "uplot": "^1.6"

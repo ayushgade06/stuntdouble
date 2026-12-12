@@ -16,6 +16,7 @@ export type Block =
   | { t: 'code'; lang: string; v: string }
   | { t: 'table'; head: Inline[][]; rows: Inline[][][]; align: ('left' | 'right' | 'center' | undefined)[] }
   | { t: 'quote'; c: Inline[] }
+  | { t: 'aside'; kind: 'positive' | 'negative'; c: Inline[] }
   | { t: 'hr' }
 
 const SAFE_HREF = /^(https?:\/\/|\/|#)/i
@@ -110,7 +111,9 @@ export function parseMd(src: string): Block[] {
     if (/^\s*>/.test(line)) {
       const q: string[] = []
       while (i < lines.length && /^\s*>/.test(lines[i])) q.push(lines[i++].replace(/^\s*>\s?/, ''))
-      blocks.push({ t: 'quote', c: inline(q.join(' ')) })
+      const aside = /^aside (positive|negative)\s*/.exec(q.join(' ').trim())
+      if (aside) blocks.push({ t: 'aside', kind: aside[1] as 'positive' | 'negative', c: inline(q.join(' ').trim().slice(aside[0].length)) })
+      else blocks.push({ t: 'quote', c: inline(q.join(' ')) })
       continue
     }
     const para: string[] = []

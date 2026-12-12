@@ -1,0 +1,106 @@
+Skip to content
+StuntDouble
+Real-time testing workbench
+Workbench
+Overview
+Scenes
+Campaigns
+1
+Takes
+The Cuts
+4
+Evidence
+Benchmark
+Learn
+Architecture
+Codelab: Fake a sensor
+System
+Targets
+Host
+v0.1.0
+Coordinator:
+claude-sonnet-5-5
+Simulator: built
+Takes
+Live host
+Simulated target
+Jump to…
+Ctrl K
+Takes
+t_ef4e27961bdb
+Manual take
+PASS
+Scene
+aeb-highway-r1-brake-response-341eba
+Purpose
+manual
+Target
+sim
+SIM · virtual time
+SUT
+/data/stuntdouble/bin/aebd
+Seed
+4544842636634219524
+Started
+10 Dec, 19:36
+Length
+129 ms
+Simulated target, virtual time. This take ran in the host simulator: same protocol, fault engine, oracle and SUT logic as the QNX daemon, but not on QNX. Timing figures are virtual, not real-time measurements.
+Oracle evidence
+
+All 4 requirements held with 1 stunt injected.
+
+Telemetry
+Oracle
+4
+Stunts
+1
+Run stats
+Reproduce
+truth (hidden from the SUT)
+what the SUT reads or sends
+stunt window
+violation
+00:00.000 to 00:20.980
+Drag across a plot to zoom
+00:00
+00:05
+00:10
+00:15
+00:20
+stunts
+#0 STUCK can0 0x120 @ 14.38s for 120 ms
+distance
+true_distance
+—
+radar_distance
+—
+speed
+radar_rel_speed
+—
+wheel_speed
+—
+counter
+radar_counter
+—
+ax
+imu_ax
+—
+brake
+brake
+—
+ttc
+true_ttc
+—
+PASS
+R1_brake_response
+R1_brake_response: pass
+PASS
+R2_full_brake
+R2_full_brake: pass
+PASS
+R3_brake_heartbeat
+R3_brake_heartbeat: pass
+PASS
+R4_brake_range
+R4_brake_range: pass

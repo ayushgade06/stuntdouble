@@ -1,0 +1,138 @@
+Skip to content
+StuntDouble
+Real-time testing workbench
+Workbench
+Overview
+Scenes
+Campaigns
+1
+Takes
+The Cuts
+4
+Evidence
+Benchmark
+Learn
+Architecture
+Codelab: Fake a sensor
+System
+Targets
+Host
+v0.1.0
+Coordinator:
+claude-sonnet-5-5
+Simulator: built
+The Cuts
+Live host
+Simulated target
+Jump to…
+Ctrl K
+Workbench
+The Cuts
+The Cuts
+
+Each Cut is a failure turned into a regression test: the smallest set of stunts that still breaks a requirement, verified with the same seed, as a scene file and one command.
+
+All
+4
+drop
+stuck
+delay
+bias
+CUT!
+R1_brake_response
+SIM · virtual time
+Drop 82% of can0 frame 0x120 records for 120 ms from 00:14.380.
+DROP
+can0 0x120 p 0.822
+00:14.380+120 ms
+found
+1.0 s
+Cut
+120 ms
+10/10
+reproduced
+aebd
+PASS
++70 ms
+aebd-bug
+CUT!
+−10 ms
+$
+sd take run aeb-highway-r1-brake-response-28bebe --target sim --sut /data/stuntdouble/bin/aebd-bug --seed 6622938940130725384
+aeb-highway · c_ad7371cd5c46
+Open The Cut
+CUT!
+R1_brake_response
+SIM · virtual time
+Freeze can0 frame 0x120 at its last value for 120 ms from 00:14.380.
+STUCK
+can0 0x120
+00:14.380+120 ms
+found
+1.0 s
+Cut
+120 ms
+10/10
+reproduced
+aebd
+PASS
++70 ms
+aebd-bug
+CUT!
+−10 ms
+aebd
+ERROR
+—
+aebd-bug
+ERROR
+—
+$
+sd take run aeb-highway-r1-brake-response-341eba --target sim --sut /data/stuntdouble/bin/aebd-bug --seed 4544842636634219524
+aeb-highway · c_ad7371cd5c46
+Open The Cut
+CUT!
+R1_brake_response
+SIM · virtual time
+Delay can0 frame 0x120 by 125 ms for 120 ms from 00:14.380.
+DELAY
+can0 0x120 +125 ms
+00:14.380+120 ms
+found
+1.0 s
+Cut
+120 ms
+10/10
+reproduced
+aebd
+PASS
++70 ms
+aebd-bug
+CUT!
+−10 ms
+$
+sd take run aeb-highway-r1-brake-response-c50ee4 --target sim --sut /data/stuntdouble/bin/aebd-bug --seed 8388262126954591330
+aeb-highway · c_ad7371cd5c46
+Open The Cut
+CUT!
+R1_brake_response
+SIM · virtual time
+Bias can0 frame 0x120 signal radar_distance by 15 for 120 ms from 00:14.380.
+BIAS
+can0 0x120 radar_distance +15
+00:14.380+120 ms
+found
+1.0 s
+Cut
+120 ms
+10/10
+reproduced
+aebd
+CUT!
+−10 ms
+aebd-bug
+CUT!
+−10 ms
+$
+sd take run aeb-highway-r1-brake-response-0168ef --target sim --sut /data/stuntdouble/bin/aebd-bug --seed 4386711334643511558
+aeb-highway · c_ad7371cd5c46
+Open The Cut

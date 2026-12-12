@@ -1,0 +1,11 @@
+[
+ {"name":"n_hook","route":"#/takes/t_f66ed1373e5a","click":"Zoom to the first violation","boxes":{"stunt":"STUCK can0 0x120 @","evidence":"responded in","cut":"CUT!","sim":"Simulated target, virtual time."}},
+ {"name":"n_fixpass","route":"#/takes/t_ef4e27961bdb","boxes":{"pass":"PASS","evidence":"responded in","sut":"/data/stuntdouble/bin/aebd"}},
+ {"name":"n_cut","route":"#/cuts/c_ad7371cd5c46/f_cdc73d341eba","boxes":{"title":"STUCK can0 0x120 for 120 ms breaks","ten":"Reproduced, same seed","stunts":"Stunt time","found":"Found by search","r1":"00:14.000+500","r2":"00:14.240+260","r3":"00:14.360+140","r4":"00:14.380+120","cmd":"$ sd take run","dl":"Download regression scene","verify":"Then: 10× verification"}},
+ {"name":"n_arch","route":"#/architecture","boxes":{"sut":"Unmodified SUT","rm":"Resource managers","rec":"Recorded data","reel":"Reel","sdd":"sdd daemon","sim":"Simulated target (host, virtual time)","oracle":"Oracle","coord":"Stunt Coordinator"}},
+ {"name":"n_scene","route":"#/scenes/aeb-highway","boxes":{"types":"Fault search space","r1b":"R1_brake_response","sut":"System under test","sutp":"/data/stuntdouble/bin/aebd"}},
+ {"name":"n_camp","route":"#/campaigns/c_ad7371cd5c46","boxes":{"strategy":"Stunt Coordinator · claude-sonnet-5-5","budget":"Search budget","cuts":"drop breaks","bias":"bias breaks","legend":"Stunt Coordinator · proposes","oracle":"Oracle · decides","sim":"Simulated target, virtual time."}},
+ {"name":"n_t07","route":"#/campaigns/c_ad7371cd5c46","scrollTo":"text:T07","offset":300,"boxes":{"t07":"T07","hyp":"Stuck radar (frozen payload","stuck":"STUCK","oracle":"R1_brake_response −10 ms","ddmin":"8 minimise takes"}},
+ {"name":"n_take07","route":"#/takes/t_a4725a92d423","boxes":{"hyp":"Stunt Coordinator hypothesis (a proposal, not evidence)","evidence":"responded in","truth":"truth (hidden from the SUT)","cut":"CUT!"}},
+ {"name":"n_overview","route":"#/","boxes":{"hero":"Break the scenario.","pending":"What is real, and what is pending","qnx":"QNX daemon"}}
+]

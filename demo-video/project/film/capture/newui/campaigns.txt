@@ -1,0 +1,59 @@
+Skip to content
+StuntDouble
+Real-time testing workbench
+Workbench
+Overview
+Scenes
+Campaigns
+1
+Takes
+The Cuts
+4
+Evidence
+Benchmark
+Learn
+Architecture
+Codelab: Fake a sensor
+System
+Targets
+Host
+v0.1.0
+Coordinator:
+claude-sonnet-5-5
+Simulator: built
+Campaigns
+Live host
+Simulated target
+Jump to…
+Ctrl K
+Workbench
+Campaigns
+Campaigns
+
+A campaign spends a budget of search takes hunting for a stunt that breaks a requirement, then minimises and verifies every failure it finds.
+
+New campaign
+All
+1
+Stunt Coordinator
+1
+Random
+0
+Campaign	Scene
+	Strategy	Target	Search takes
+	First CUT! at take
+	Cuts
+	Status	Started
+	Elapsed
+c_ad7371cd5c46	aeb-highway
+aebd-bug
+	
+AI · claude-sonnet-5-5	
+sim
+SIM · virtual time
+	11/12
+101 takes in all
+	2	4	
+Finished	09 Dec, 17:10	55.7 s
+
+Only search takes count against the budget. Minimisation and verification takes are extra and listed on each campaign.

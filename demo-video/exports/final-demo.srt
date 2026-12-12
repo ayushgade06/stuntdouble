@@ -1,0 +1,307 @@
+1
+00:00:00,400 --> 00:00:03,967
+This radar froze for 120 milliseconds and
+
+2
+00:00:03,967 --> 00:00:06,700
+the car braked 10 milliseconds too late.
+
+3
+00:00:07,200 --> 00:00:08,667
+Nobody wrote that test.
+
+4
+00:00:08,667 --> 00:00:10,367
+An AI found it,
+
+5
+00:00:10,500 --> 00:00:12,033
+shrank it and proved it
+
+6
+00:00:12,033 --> 00:00:14,267
+10 times out of 10.
+
+7
+00:00:15,067 --> 00:00:17,433
+For software-defined vehicle developers,
+
+8
+00:00:17,800 --> 00:00:19,400
+testing and debugging is
+
+9
+00:00:19,400 --> 00:00:20,833
+the number one challenge.
+
+10
+00:00:21,267 --> 00:00:23,533
+Test benches are scarce and the faults
+
+11
+00:00:23,533 --> 00:00:26,100
+that matter happen once in the field
+
+12
+00:00:26,100 --> 00:00:27,933
+and never on the bench.
+
+13
+00:00:28,367 --> 00:00:29,800
+So I built StuntDouble.
+
+14
+00:00:30,300 --> 00:00:33,167
+Hardware-in-the-loop testing for QNX 8,
+
+15
+00:00:33,167 --> 00:00:34,900
+without the hardware.
+
+16
+00:00:35,367 --> 00:00:38,300
+Your unmodified app opens the same device
+
+17
+00:00:38,300 --> 00:00:40,400
+path it would in the car.
+
+18
+00:00:40,867 --> 00:00:42,833
+It gets a replayed world and
+
+19
+00:00:42,833 --> 00:00:44,300
+then we do the stunts.
+
+20
+00:00:44,833 --> 00:00:48,500
+Frozen sensors, dropped frames, delays, bit flips.
+
+21
+00:00:49,200 --> 00:00:50,833
+Here's a demo braking controller
+
+22
+00:00:50,833 --> 00:00:52,733
+with a bug I planted.
+
+23
+00:00:53,333 --> 00:00:54,233
+Its requirement,
+
+24
+00:00:54,533 --> 00:00:56,033
+when the time to collision
+
+25
+00:00:56,033 --> 00:00:57,667
+drops below 2 seconds,
+
+26
+00:00:57,967 --> 00:01:00,500
+brake within 150 milliseconds.
+
+27
+00:01:01,433 --> 00:01:03,767
+Now, the Stunt Coordinator takes over.
+
+28
+00:01:04,233 --> 00:01:05,033
+It's Claude.
+
+29
+00:01:05,467 --> 00:01:06,467
+It reads the spec,
+
+30
+00:01:06,700 --> 00:01:07,867
+not the source code,
+
+31
+00:01:08,100 --> 00:01:11,700
+and states a hypothesis before every take.
+
+32
+00:01:12,367 --> 00:01:13,167
+Take 7:
+
+33
+00:01:13,333 --> 00:01:14,967
+a stuck radar that should hold
+
+34
+00:01:14,967 --> 00:01:17,167
+a stale distance and delay braking.
+
+35
+00:01:17,767 --> 00:01:18,567
+Cut.
+
+36
+00:01:18,867 --> 00:01:20,400
+The AI only proposes.
+
+37
+00:01:20,400 --> 00:01:23,467
+An oracle checks every requirement
+
+38
+00:01:23,467 --> 00:01:24,700
+against the hidden truth,
+
+39
+00:01:24,700 --> 00:01:26,433
+and it alone decides,
+
+40
+00:01:26,500 --> 00:01:27,833
+pass or fail.
+
+41
+00:01:29,467 --> 00:01:31,833
+Then delta debugging shrinks the failure.
+
+42
+00:01:32,200 --> 00:01:36,067
+A thousand milliseconds, 500… and 120.
+
+43
+00:01:36,700 --> 00:01:37,533
+One stunt.
+
+44
+00:01:38,267 --> 00:01:40,133
+It replays it 10 times,
+
+45
+00:01:40,567 --> 00:01:41,600
+10 out of 10.
+
+46
+00:01:42,000 --> 00:01:42,933
+That's The Cut.
+
+47
+00:01:43,300 --> 00:01:45,733
+A scene file and a one-line command
+
+48
+00:01:45,733 --> 00:01:48,067
+you commit as a regression test.
+
+49
+00:01:48,867 --> 00:01:51,500
+In one 12-take campaign,
+
+50
+00:01:51,867 --> 00:01:53,567
+it found four different ways
+
+51
+00:01:53,567 --> 00:01:54,900
+to break that requirement.
+
+52
+00:01:55,567 --> 00:01:56,367
+One fix.
+
+53
+00:01:56,667 --> 00:01:58,333
+Treat a radar whose alive
+
+54
+00:01:58,333 --> 00:01:59,667
+counter stops as stale,
+
+55
+00:01:59,667 --> 00:02:02,267
+and three of the four now pass.
+
+56
+00:02:02,967 --> 00:02:04,800
+The fourth is a radar that stays
+
+57
+00:02:04,800 --> 00:02:07,367
+alive but lies by 15 meters.
+
+58
+00:02:07,900 --> 00:02:09,000
+It still fails.
+
+59
+00:02:09,267 --> 00:02:11,633
+And that's exactly what you want
+
+60
+00:02:11,633 --> 00:02:13,967
+to know before the car does.
+
+61
+00:02:14,867 --> 00:02:17,733
+Underneath, it's real QNX code,
+
+62
+00:02:18,000 --> 00:02:20,067
+resource managers with deferred replies,
+
+63
+00:02:20,400 --> 00:02:22,633
+timer pulses on absolute deadlines,
+
+64
+00:02:22,733 --> 00:02:24,400
+and the rig serves your app
+
+65
+00:02:24,400 --> 00:02:26,833
+at your app's own priority.
+
+66
+00:02:27,233 --> 00:02:28,333
+So the test doesn't
+
+67
+00:02:28,333 --> 00:02:30,500
+disturb what it's testing.
+
+68
+00:02:31,533 --> 00:02:33,867
+This demo runs on the simulated target,
+
+69
+00:02:33,867 --> 00:02:36,533
+with the same C fault engine and oracle.
+
+70
+00:02:37,233 --> 00:02:38,933
+The QNX daemon now compiles
+
+71
+00:02:38,933 --> 00:02:41,967
+with QNX 8.0's own compiler,
+
+72
+00:02:41,967 --> 00:02:45,467
+for x86 and Raspberry Pi 5.
+
+73
+00:02:45,467 --> 00:02:47,967
+Running it on the target is next.
+
+74
+00:02:48,667 --> 00:02:50,333
+Remember that frozen radar?
+
+75
+00:02:50,867 --> 00:02:52,633
+Now it's a regression test.
+
+76
+00:02:52,633 --> 00:02:53,600
+StuntDouble.
+
+77
+00:02:54,400 --> 00:02:56,400
+Let the AI do the dangerous stunts.

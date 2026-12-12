@@ -1,0 +1,264 @@
+Skip to content
+StuntDouble
+Real-time testing workbench
+Workbench
+Overview
+Scenes
+Campaigns
+1
+Takes
+The Cuts
+4
+Evidence
+Benchmark
+Learn
+Architecture
+Codelab: Fake a sensor
+System
+Targets
+Host
+v0.1.0
+Coordinator:
+claude-sonnet-5-5
+Simulator: built
+Takes
+Live host
+Simulated target
+Jump to…
+Ctrl K
+Workbench
+Takes
+Takes
+
+Every take is one seeded replay with its stunts, judged by the oracle. Same seed and stunts, same input stream: bit for bit.
+
+All
+121
+PASS
+38
+CUT!
+81
+ERROR
+2
+Any purpose
+baseline
+search
+minimize
+verify
+manual
+Any campaign
+No campaign (manual)
+c_ad7371cd5c46
+Take
+	Scene
+	Purpose	Verdict
+	Stunts
+	Worst margin
+	Seed	Length
+	Started
+
+t_b1f110af170d	aeb-highway-r1-brake-response-341eba
+aebd-bug
+	manual	
+CUT!
+	
+STUCK
+can0 0x120
+00:14.380+120 ms
+	−10 ms	4544842636634219524	130 ms	10 Dec, 19:36
+t_ef4e27961bdb	aeb-highway-r1-brake-response-341eba
+aebd
+	manual	
+PASS
+	
+STUCK
+can0 0x120
+00:14.380+120 ms
+	+70 ms	4544842636634219524	129 ms	10 Dec, 19:36
+t_fff666ca0956	aeb-highway-r1-brake-response-341eba
+aebd-bug
+	manual	
+ERROR
+	
+STUCK
+can0 0x120
+00:14.380+120 ms
+	—	4544842636634219524	10 ms	10 Dec, 19:36
+t_450fba03ffd2	aeb-highway-r1-brake-response-341eba
+aebd
+	manual	
+ERROR
+	
+STUCK
+can0 0x120
+00:14.380+120 ms
+	—	4544842636634219524	7 ms	10 Dec, 19:36
+t_64696fc2e32b	aeb-highway-r1-brake-response-0168ef
+aebd
+	manual	
+CUT!
+	
+BIAS
+can0 0x120 radar_distance +15
+00:14.380+120 ms
+	−10 ms	4386711334643511558	101 ms	09 Dec, 17:11
+t_d2b7c57dc9e9	aeb-highway-r1-brake-response-0168ef
+aebd
+	manual	
+PASS
+	none	+80 ms	4386711334643511558	113 ms	09 Dec, 17:11
+t_d08864138992	aeb-highway-r1-brake-response-0168ef
+aebd-bug
+	manual	
+CUT!
+	
+BIAS
+can0 0x120 radar_distance +15
+00:14.380+120 ms
+	−10 ms	4386711334643511558	101 ms	09 Dec, 17:11
+t_68a9b0aee097	aeb-highway-r1-brake-response-0168ef
+aebd-bug
+	manual	
+PASS
+	none	+80 ms	4386711334643511558	104 ms	09 Dec, 17:11
+t_66c811c66bc8	aeb-highway-r1-brake-response-c50ee4
+aebd
+	manual	
+PASS
+	
+DELAY
+can0 0x120 +125 ms
+00:14.380+120 ms
+	+70 ms	8388262126954591330	114 ms	09 Dec, 17:11
+t_864472f8537a	aeb-highway-r1-brake-response-c50ee4
+aebd
+	manual	
+PASS
+	none	+80 ms	8388262126954591330	123 ms	09 Dec, 17:11
+t_f682db874a95	aeb-highway-r1-brake-response-c50ee4
+aebd-bug
+	manual	
+CUT!
+	
+DELAY
+can0 0x120 +125 ms
+00:14.380+120 ms
+	−10 ms	8388262126954591330	110 ms	09 Dec, 17:11
+t_8dac01c99b1c	aeb-highway-r1-brake-response-c50ee4
+aebd-bug
+	manual	
+PASS
+	none	+80 ms	8388262126954591330	112 ms	09 Dec, 17:11
+t_0022c11bf3e1	aeb-highway-r1-brake-response-341eba
+aebd
+	manual	
+PASS
+	
+STUCK
+can0 0x120
+00:14.380+120 ms
+	+70 ms	4544842636634219524	110 ms	09 Dec, 17:11
+t_282346f11c00	aeb-highway-r1-brake-response-341eba
+aebd
+	manual	
+PASS
+	none	+80 ms	4544842636634219524	110 ms	09 Dec, 17:11
+t_115a5d7b7314	aeb-highway-r1-brake-response-341eba
+aebd-bug
+	manual	
+CUT!
+	
+STUCK
+can0 0x120
+00:14.380+120 ms
+	−10 ms	4544842636634219524	115 ms	09 Dec, 17:11
+t_5d26e84f59b7	aeb-highway-r1-brake-response-341eba
+aebd-bug
+	manual	
+PASS
+	none	+80 ms	4544842636634219524	135 ms	09 Dec, 17:11
+t_36c5d61cf5ed	aeb-highway-r1-brake-response-28bebe
+aebd
+	manual	
+PASS
+	
+DROP
+can0 0x120 p 0.822
+00:14.380+120 ms
+	+70 ms	6622938940130725384	100 ms	09 Dec, 17:11
+t_c591f922b30f	aeb-highway-r1-brake-response-28bebe
+aebd
+	manual	
+PASS
+	none	+80 ms	6622938940130725384	106 ms	09 Dec, 17:11
+t_6e83fcd014fe	aeb-highway-r1-brake-response-28bebe
+aebd-bug
+	manual	
+CUT!
+	
+DROP
+can0 0x120 p 0.822
+00:14.380+120 ms
+	−10 ms	6622938940130725384	132 ms	09 Dec, 17:11
+t_fc2fc1b8dc1a	aeb-highway-r1-brake-response-28bebe
+aebd-bug
+	manual	
+PASS
+	none	+80 ms	6622938940130725384	109 ms	09 Dec, 17:11
+t_1c2eb9b7c8fa
+c_ad7371cd5c46
+	aeb-highway
+aebd-bug
+	verify	
+CUT!
+	
+BIAS
+can0 0x120 radar_distance +15
+00:14.380+120 ms
+	−10 ms	4386711334643511558	103 ms	09 Dec, 17:11
+t_1be9f014cd05
+c_ad7371cd5c46
+	aeb-highway
+aebd-bug
+	verify	
+CUT!
+	
+BIAS
+can0 0x120 radar_distance +15
+00:14.380+120 ms
+	−10 ms	4386711334643511558	87 ms	09 Dec, 17:11
+t_3203947bcd82
+c_ad7371cd5c46
+	aeb-highway
+aebd-bug
+	verify	
+CUT!
+	
+BIAS
+can0 0x120 radar_distance +15
+00:14.380+120 ms
+	−10 ms	4386711334643511558	93 ms	09 Dec, 17:11
+t_fff03758b3bf
+c_ad7371cd5c46
+	aeb-highway
+aebd-bug
+	verify	
+CUT!
+	
+BIAS
+can0 0x120 radar_distance +15
+00:14.380+120 ms
+	−10 ms	4386711334643511558	122 ms	09 Dec, 17:11
+t_93bd6e0b9d53
+c_ad7371cd5c46
+	aeb-highway
+aebd-bug
+	verify	
+CUT!
+	
+BIAS
+can0 0x120 radar_distance +15
+00:14.380+120 ms
+	−10 ms	4386711334643511558	136 ms	09 Dec, 17:11
+1 to 25 of 121 takes
+1 / 5

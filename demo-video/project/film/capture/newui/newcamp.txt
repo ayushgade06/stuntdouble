@@ -1,0 +1,69 @@
+Skip to content
+StuntDouble
+Real-time testing workbench
+Workbench
+Overview
+Scenes
+Campaigns
+1
+Takes
+The Cuts
+4
+Evidence
+Benchmark
+Learn
+Architecture
+Codelab: Fake a sensor
+System
+Targets
+Host
+v0.1.0
+Coordinator:
+claude-sonnet-5-5
+Simulator: built
+Campaigns
+Live host
+Simulated target
+Jump to…
+Ctrl K
+Campaigns
+New
+Start a campaign
+
+Pick a scene and a target, choose how to search, and set a budget. Every failure found is minimised into a Cut and verified ten times.
+
+What to test
+Scene
+aeb-highway (20.0 s, physics-generated)
+aeb-urban (14.0 s, physics-generated)
+tilt-guard (14.0 s, physics-generated)
+aeb-highway-r1-brake-response-0168ef (20.0 s, physics-generated)
+aeb-highway-r1-brake-response-28bebe (20.0 s, physics-generated)
+aeb-highway-r1-brake-response-341eba (20.0 s, physics-generated)
+aeb-highway-r1-brake-response-c50ee4 (20.0 s, physics-generated)
+Target
+sim: simulated, virtual time (online)
+System under test
+Scene default (/data/stuntdouble/bin/aebd)
+/data/stuntdouble/bin/aebd
+/data/stuntdouble/bin/aebd-bug
+/data/stuntdouble/bin/tiltalarm
+/data/stuntdouble/bin/tiltalarm-bug
+
+Simulated target. Takes run in the host simulator in virtual time, not on QNX. Every result is labelled that way.
+
+How to search
+Stunt Coordinator
+Claude (claude-sonnet-5-5) reads the scene and the SUT's written spec, states a hypothesis, and aims each stunt.
+Seeded random
+Uniform sampling over the scene's fault search space. Reproducible from the seed; needs no API key.
+
+Either way, the on-target oracle decides every verdict and ddmin builds every Cut.
+
+Budget
+Search takes
+Seed
+
+Minimisation and 10× verification run after each new failure and do not count against the budget.
+
+Start campaign

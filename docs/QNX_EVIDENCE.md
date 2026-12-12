@@ -3,12 +3,32 @@
 This document lists every QNX OS 8.0 mechanism StuntDouble uses (plan §17.3). For each one it gives the code
 location and a command to verify it on a target.
 
-> **Status: target output pending: run on a licensed SDP.** The code below was written against the QNX
-> 8.0 documentation. It has not been compiled with `qcc`, and none of it has run on QNX: no QNX SDP was
-> available on the development machine. The portable core (`common/`, `sdd/json.c`) is unit-tested with host
-> gcc (`make -C target test`). The QNX sources passed a syntax-only compile against throwaway stub headers;
-> that check proves nothing about real QNX signatures. Every "Captured output" cell stays *pending* until
+> **Status: compiles with QNX SDP 8.0; target output pending.** The whole tree builds with `qcc` 12.2.0
+> against the real QNX 8.0 headers and libraries for x86_64 and aarch64le (see *Build evidence* below).
+> None of it has run on QNX yet: no target has been booted. The portable core (`common/`, `sdd/json.c`) is
+> unit-tested with host gcc (`make -C target test`). Every "Captured output" cell stays *pending* until
 > someone pastes real output from a booted image (`image/mkqnximage.md`).
+
+## Build evidence (2026-12-12)
+
+QNX SDP 8.0 on Windows 11, `qcc` 12.2.0, CMake + Ninja:
+
+```
+QNX_HOST=/d/qnx800/host/win64/x86_64 QNX_TARGET=/d/qnx800/target/qnx sh scripts/build-target.sh x86_64 -G Ninja
+[34/34] Linking C executable sdd
+$ file build-qnx-x86_64/sdd
+ELF 64-bit LSB pie executable, x86-64, ... interpreter /usr/lib/ldqnx-64.so.2
+$ file build-qnx-aarch64le/sdd
+ELF 64-bit LSB pie executable, ARM aarch64, ... interpreter /usr/lib/ldqnx-64.so.2
+```
+
+- 0 errors, 2 warnings: `sdd/dev_ring.c:35` (`attr_lock` left zero in `iofunc_funcs_t`, intended) and
+  `sdd/player.c:102` (take id may be truncated to 64 bytes).
+- Built: `sdd`, `sdctl`, `aebd`, `aebd-bug`, `tiltalarm`, `tiltalarm-bug`, `dev_smoke`.
+- `sdd` links `libslog2` and `libsocket.so` from the SDP.
+- `secpolcompile -o sdd.bin target/sdd/secpol/sdd.secpol` succeeds (576-byte binary policy).
+- On Windows, set the two variables inline as above: sourcing `qnxsdp-env.sh` in Git Bash can fail to export
+  them when `PATH` is very long.
 
 Not used, because they are removed or discontinued in QNX 8.0: APS, HAM, PPS, Qnet, io-pkt, ISRs, `/dev/mem`.
 Networking uses io-sock.
@@ -69,14 +89,11 @@ Line numbers refer to the files as committed with this document. Use `grep -n <f
 
 ## Still to confirm on a real SDP (tracked in PROGRESS)
 
-1. The whole tree compiles with `qcc` for x86_64 and aarch64le. Particular risks:
-   - prototype types for `iofunc_*` helpers taking `&ocb->hdr`;
-   - `_IO_SET_WRITE_NBYTES` and `msg->o.nbytes` field names;
-   - `pthread_setname_np` availability.
-2. Whether `socket()` needs `-lsocket` on 8.0. CMake links libsocket only if `find_library` finds it.
+1. ~~The whole tree compiles with `qcc` for x86_64 and aarch64le.~~ **Confirmed 2026-12-12** (Build evidence).
+2. ~~Whether `socket()` needs `-lsocket` on 8.0.~~ SDP 8.0 ships `libsocket.so`; CMake finds and links it.
 3. `io_unblock` receives the blocked client's rcvid in `ctp->rcvid`. Test: `dev_smoke` interrupted by
    SIGINT returns `EINTR`.
 4. The single-CPU runmask matches an 8.0 scheduler cluster. If not, `ThreadCtl` fails with `EINVAL`; this is
    logged, and the player keeps running unpinned.
 5. `mkqnximage` snippet file names, `--policy` semantics, the QEMU disk file name and the NIC model.
-6. `secpolcompile` accepts `sdd.secpol`, and `on -T sdd_t` starts sdd with that type.
+6. ~~`secpolcompile` accepts `sdd.secpol`~~ (confirmed), and `on -T sdd_t` starts sdd with that type.

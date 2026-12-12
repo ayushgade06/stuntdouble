@@ -1,0 +1,27 @@
+Skip to content
+STUNTDOUBLE
+STUNT BOARD
+SET
+targets · call sheet
+SCENES
+scenarios
+CAMPAIGNS
+fault search
+TAKES
+every run
+Host v0.1.0
+Coordinator: claude-sonnet-5-5
+Simulator: available
+EVERY RUN · NEWEST FIRST
+TAKES
+TAKE	SCENE	PURPOSE	STUNTS	VERDICT	WORST MARGIN	STARTED	LENGTH
+T02	aeb-highway	SEARCH	
+DROP
+can0·0x120
+00:13.800+700 ms
+	
+ROLLING
+	—	09 Dec, 22:35	—
+T01	aeb-highway	BASELINE	—	
+PASS
+	+80 ms	09 Dec, 22:35	6.5 s

@@ -1,0 +1,20 @@
+source (audio5.aac, audio9.aac) -> film seconds, tempo 1.00x
+audio5    0.00-   6.21 ->    0.40-   6.61  gap 0.40  hook A
+audio5   14.46-  21.90 ->    7.01-  14.45  gap 0.60  hook B (take 2 of "Nobody wrote that test"; take 1 at 6.8-13.1 s dropped)
+audio5   24.30-  37.13 ->   15.05-  27.88  gap 0.50  problem
+audio5   38.96-  45.50 ->   28.38-  34.92  gap 0.45  reveal
+audio5   46.53-  59.77 ->   35.37-  48.61  gap 0.60  how
+audio5   61.71-  89.68 ->   49.21-  77.18  gap 0.50  scene + coordinator + take 7
+audio5   89.97- 100.74 ->   77.68-  88.45  gap 0.70  Cut! + oracle
+audio5  102.98- 121.78 ->   89.15- 107.95  gap 0.70  shrink + the cut
+audio5  124.87- 150.13 ->  108.65- 133.91  gap 0.80  proof + fix + honest
+audio5  154.82- 170.80 ->  134.71- 150.69  gap 0.85  QNX (REC-016); old REC-017 at 171.4-185.2 s replaced by audio9
+audio9    0.12-  16.40 ->  151.54- 167.82  gap 0.80  REC-017 re-record: simulated + compiles with qcc + on-target next
+audio5  190.88- 199.18 ->  168.62- 176.92  gap 0.00  callback (take 2; take 1 at 188.2-189.7 s dropped) + close
+
+Cleaning (ffmpeg, applied to audio5_edit_raw.wav -> project/film/public/voice.wav, pcm_s24le):
+  highpass=f=80, acompressor=threshold=-30dB:ratio=2.5:attack=10:release=180, volume=19.1dB,
+  alimiter=limit=0.76:level=disabled (about -1.8 dBFS sample peak). No noise reduction.
+  No tempo or pitch change. Result: -16.1 LUFS integrated, -1.8 dB peak.
+Original recordings kept untouched: audio5_original.aac (Downloads/audio5.aac),
+  audio9_original.aac (Downloads/audio9.aac, 2026-12-12 re-record of REC-017, same loudness as audio5: -27.6 LUFS raw).

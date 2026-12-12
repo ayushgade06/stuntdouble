@@ -1,6 +1,7 @@
+import { parseJson } from './derive'
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import type {
-  ApiErrorBody, Campaign, CampaignSummary, Health, PingResult, Scene, SceneSummary, Series, Stunt, Take,
+  ApiErrorBody, Campaign, CampaignSummary, Finding, Health, PingResult, Scene, SceneSummary, Series, Stunt, Take,
   Target, ValidateResult, ValidationError,
 } from './types'
 
@@ -47,7 +48,7 @@ async function req<T>(method: string, path: string, body?: unknown): Promise<T> 
   if (res.status === 204) return undefined as T
   const text = await res.text()
   let data: unknown = undefined
-  try { data = text ? JSON.parse(text) : undefined } catch { /* non-JSON body */ }
+  try { data = text ? parseJson(text) : undefined } catch { /* non-JSON body */ }
   if (!res.ok) {
     const d = data as Partial<ApiErrorBody> & { errors?: ValidationError[]; detail?: unknown } | undefined
     const e = d?.error
@@ -107,7 +108,19 @@ export const api = {
     req<{ campaign_id: string }>('POST', '/api/campaigns', b),
   stopCampaign: (id: string) => req<unknown>('POST', `/api/campaigns/${enc(id)}/stop`),
   reportMd: (id: string) => text(`/api/campaigns/${enc(id)}/report?format=md`),
+
+  /** Every Cut across campaigns. Only campaigns that report findings are fetched in full. */
+  findings: async (): Promise<FindingRef[]> => {
+    const list = await req<CampaignSummary[]>('GET', '/api/campaigns')
+    const full = await Promise.all(list.filter((c) => c.n_findings > 0).map((c) => req<Campaign>('GET', `/api/campaigns/${enc(c.id)}`)))
+    return full.flatMap((campaign) => campaign.findings.map((finding) => ({ campaign, finding })))
+  },
 }
+
+export interface FindingRef { campaign: Campaign; finding: Finding }
+
+/** The Cut's scene file as served by a live host. The replay has no such route: callers download cut_yaml. */
+export const cutYamlUrl = (findingId: string) => (REPLAY ? null : `/api/findings/${enc(findingId)}/scene.yaml`)
 
 export const reportUrl = (id: string, format: 'md' | 'json' | 'junit') => {
   const u = `/api/campaigns/${enc(id)}/report?format=${format}`
@@ -130,8 +143,8 @@ export function subscribe(
   if (REPLAY) {
     // The recorded event log, dispatched in order — same as the host replaying history to a late subscriber.
     let closed = false
-    fetch(replayPath(url)).then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((evs: { event: string; data: unknown }[]) => { for (const e of evs) if (!closed) handlers[e.event]?.(e.data) })
+    fetch(replayPath(url)).then((r) => (r.ok ? r.text().then(parseJson) : Promise.reject()))
+      .then((evs: unknown) => { for (const e of evs as { event: string; data: unknown }[]) if (!closed) handlers[e.event]?.(e.data) })
       .catch(() => { if (!closed) onDrop() })
     return () => { closed = true }
   }
@@ -142,7 +155,7 @@ export function subscribe(
     if (name === 'error') continue
     es.addEventListener(name, (ev) => {
       let data: unknown = null
-      try { data = JSON.parse((ev as MessageEvent).data) } catch { data = (ev as MessageEvent).data }
+      try { data = parseJson((ev as MessageEvent).data) } catch { data = (ev as MessageEvent).data }
       fn(data)
     })
   }
@@ -150,7 +163,7 @@ export function subscribe(
     const me = ev as MessageEvent
     if (typeof me.data === 'string' && me.data) {
       let data: unknown = me.data
-      try { data = JSON.parse(me.data) } catch { /* keep raw */ }
+      try { data = parseJson(me.data) } catch { /* keep raw */ }
       handlers.error?.(data)
       return
     }

@@ -1,0 +1,1689 @@
+Skip to content
+STUNTDOUBLE
+STUNT BOARD
+SET
+targets · call sheet
+SCENES
+scenarios
+CAMPAIGNS
+fault search
+TAKES
+every run
+Host v0.1.0
+Coordinator: claude-sonnet-5-5
+Simulator: available
+CAMPAIGNS / C_AD7371CD5C46
+SCENE aeb-highway · TAKES 11/12
+STRATEGY
+Stunt Coordinator · claude-sonnet-5-5
+ROLL
+sim SIMULATED TARGET · VIRTUAL TIME
+SEED
+7
+STARTED
+09 Dec, 17:10
+STATUS
+WRAPPED
+CUT!
+
+Wrapped · 101 takes · 75 CUT! · 4 cuts
+
+Report
+SIMULATED TARGET · VIRTUAL TIME
+This campaign ran in the host simulator, not on QNX. Timing figures are virtual, not real-time measurements.
+FINDING · R1_BRAKE_RESPONSE
+THE CUT
+REPRODUCED
+10/10
+1 → 1 stunt
+
+Drop 82% of can0 frame 0x120 records for 120 ms from 00:14.380.
+
+→ CUT! R1_brake_response is violated.
+
+DROP
+can0·0x120 p 0.822
+00:14.380+120 ms
+
+MECHANISM
+Dropping CAN ID 288 (radar frames) from 14380 ms for 120 ms, with p 0.822, removes the radar updates just as true_ttc crosses below 2.0. The R1 trigger fires once, and the SUT's brake output reaches 0.4 only after 160 ms. That misses the 150 ms limit by 10 ms (margin -10), and the first violation is logged at 14510 ms. The most likely cause is that the SUT keeps using stale radar data through the gap and only recomputes after fresh frames resume at 14500 ms, so the brake command lags. The same first_violation_ms of 14510 in the original 1000 ms drop shows the R1 failure comes from the early part of the window. The longer drop only adds the R2 failure and a 660 ms latency. The failure reproduced 10 of 10 times.
+
+C:\Users\AYUSHG~1\AppData\Local\Temp\sdhome_demo\cuts\aeb-highway-r1-brake-response-28bebe.scene.yaml
+Copy YAML
+Copy CLI
+Open take
+Open report
+FINDING · R1_BRAKE_RESPONSE
+THE CUT
+REPRODUCED
+10/10
+1 → 1 stunt
+
+Freeze can0 frame 0x120 at its last value for 120 ms from 00:14.380.
+
+→ CUT! R1_brake_response is violated.
+
+STUCK
+can0·0x120
+00:14.380+120 ms
+
+MECHANISM
+The minimal scenario freezes CAN ID 288 (the radar frame, judging by the hypothesis) on can0 from 14380 ms for 120 ms, so it ends at 14500 ms. During that window the SUT likely keeps acting on a stale distance, so the brake command is not raised when true_ttc drops below 2.0. R1 requires brake >= 0.4 within 150 ms. The observed latency was 160 ms, giving a margin of -10 ms, and the first violation was logged at 14510 ms. Because the frozen frames include the counter, the SUT probably cannot tell the data is stale and has no fallback. R2 still passed with a margin of 130 ms, so the brake does respond once fresh data returns, just too late for R1. All 10 of 10 repros failed, so the effect is deterministic, and the shrink from 1000 ms to 120 ms shows that a short freeze is enough.
+
+C:\Users\AYUSHG~1\AppData\Local\Temp\sdhome_demo\cuts\aeb-highway-r1-brake-response-341eba.scene.yaml
+Copy YAML
+Copy CLI
+Open take
+Open report
+FINDING · R1_BRAKE_RESPONSE
+THE CUT
+REPRODUCED
+10/10
+1 → 1 stunt
+
+Delay can0 frame 0x120 by 125 ms for 120 ms from 00:14.380.
+
+→ CUT! R1_brake_response is violated.
+
+DELAY
+can0·0x120 +125 ms
+00:14.380+120 ms
+
+MECHANISM
+Property R1_brake_response is violated by the minimal scenario: DELAY can0 0x120 125 ms @ 14.38s for 120 ms. It reproduced 10/10 times on the same target and seed.
+
+C:\Users\AYUSHG~1\AppData\Local\Temp\sdhome_demo\cuts\aeb-highway-r1-brake-response-c50ee4.scene.yaml
+Copy YAML
+Copy CLI
+Open take
+Open report
+FINDING · R1_BRAKE_RESPONSE
+THE CUT
+REPRODUCED
+10/10
+1 → 1 stunt
+
+Bias can0 frame 0x120 signal radar_distance by 15 for 120 ms from 00:14.380.
+
+→ CUT! R1_brake_response is violated.
+
+BIAS
+can0·0x120·radar_distance +15
+00:14.380+120 ms
+
+MECHANISM
+A +15 offset on radar_distance (CAN ID 288) held for only 120 ms, starting at 14380 ms, is enough to break R1. The SUT apparently believes the lead car is farther away than it is, so it holds back braking just as true_ttc falls below 2.0. R1 requires brake >= 0.4 within 150 ms of that trigger. The SUT responded in 160 ms, which is the -10 ms margin, and the single violation is flagged at 14510 ms. The 120 ms bias window ends at 14500 ms, so the delay probably comes from the SUT's reaction being postponed by the corrupted distance, with the response landing just past the deadline. The SUT still brakes fully: R2 passes with 20 ms latency. The original 1000 ms bias gave identical R1 results, so only the window around the trigger matters.
+
+C:\Users\AYUSHG~1\AppData\Local\Temp\sdhome_demo\cuts\aeb-highway-r1-brake-response-0168ef.scene.yaml
+Copy YAML
+Copy CLI
+Open take
+Open report
+IN THE EDIT · DELTA DEBUGGING
+
+Remove stunts and shrink their parameters while the failure persists.
+
+1
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+PASS
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+PASS
+Take
+SHRINK
+1 stunt
+PASS
+Take
+SHRINK
+1 stunt
+PASS
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+PASS
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+PASS
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+PASS
+Take
+SHRINK
+1 stunt
+PASS
+Take
+SHRINK
+1 stunt
+PASS
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+PASS
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+PASS
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+PASS
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+PASS
+Take
+SHRINK
+1 stunt
+PASS
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+PASS
+Take
+SHRINK
+1 stunt
+CUT!
+Take
+SHRINK
+1 stunt
+PASS
+Take
+SHRINK
+1 stunt
+PASS
+Take
+SHRINK
+1 stunt
+PASS
+Take
+REPRO CHECK
+10/10 reproduced
+CLOSING IN
+
+Worst margin per search take. Below zero is a CUT!
+
+R1_brake_response
+R2_full_brake
+R3_brake_heartbeat
+R4_brake_range
+0 · limit
++110 ms
+−510 ms
+FILM STRIP
+Newest first · ↑↓ to move, Enter to open
+12
+SEARCH
+1 stunt
+Bias on radar distance (+15 m) makes SUT think lead is farther, delaying braking.
+BIAS
+can0·0x120·radar_distance +15
+00:13.500+1.0 s
+CUT!
+−10 ms
+R1_brake_response
+11
+SEARCH
+1 stunt
+Large radar delay (400ms) makes the SUT respond late to TTC thresholds.
+DELAY
+can0·0x120 +400 ms
+00:14.000+1.0 s
+CUT!
+−290 ms
+R1_brake_response
+10
+SEARCH
+1 stunt
+Dropping wheel speed frames may stall the SUT's output.
+DROP
+can0·0x130
+00:10.000+1.0 s
+PASS
++110 ms
+R1_brake_response
+09
+SEARCH
+1 stunt
+Dropping IMU samples may stall the control loop, silencing 0x220 (R3).
+DROP
+imu0
+00:12.000+1.0 s
+PASS
++110 ms
+R1_brake_response
+08
+SEARCH
+1 stunt
+Large noise on radar_distance may cause brake value out of range or jitter.
+NOISE
+can0·0x120·radar_distance σ 20
+00:13.000+1.0 s
+PASS
++110 ms
+R1_brake_response
+07
+SEARCH
+1 stunt
+Stuck radar (frozen payload, including counter) during approach should hold stale distance and delay braking.
+STUCK
+can0·0x120
+00:13.500+1.0 s
+CUT!
+−10 ms
+R1_brake_response
+06
+SEARCH
+1 stunt
+Bitflips in radar frames give corrupt distance/counter, possibly crashing or silencing the 0x220 output (R3) or wrong brake.
+BITFLIP
+can0·0x120 k 4
+00:12.000+1.0 s
+PASS
++110 ms
+R1_brake_response
+05
+SEARCH
+1 stunt
+Bias on IMU ax during braking confuses SUT, causing late brake.
+BIAS
+imu0 +8
+00:13.000+1.0 s
+PASS
++110 ms
+R1_brake_response
+04
+SEARCH
+1 stunt
+Bitflips in wheel speed frames corrupt speed and may yield out-of-range brake or missed braking.
+BITFLIP
+can0·0x130 k 3
+00:13.500+1.0 s
+PASS
++110 ms
+R1_brake_response
+03
+SEARCH
+1 stunt
+Dropping radar frames 14000-15000 leaves SUT stale/no braking, violating R1/R2.
+DROP
+can0·0x120
+00:14.000+1.0 s
+CUT!
+−510 ms
+R1_brake_response
+02
+SEARCH
+1 stunt
+Delaying radar frames by 100ms around TTC thresholds pushes brake response past 150ms deadline (R1/R2 violation).
+DELAY
+can0·0x120 +100 ms
+00:14.000+1.0 s
+PASS
++10 ms
+R1_brake_response
+01
+BASELINE
+Baseline: no stunts.
+no stunts · baseline
+PASS
++110 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DROP
+can0·0x120
+00:14.500+500 ms
+CUT!
++110 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DROP
+can0·0x120
+00:14.240+760 ms
+CUT!
+−510 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DROP
+can0·0x120
+00:14.360+640 ms
+CUT!
+−510 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DROP
+can0·0x120
+00:14.420+580 ms
+CUT!
++110 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DROP
+can0·0x120
+00:14.380+620 ms
+CUT!
+−510 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DROP
+can0·0x120
+00:14.400+600 ms
+CUT!
++110 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DROP
+can0·0x120
+00:14.380+320 ms
+CUT!
+−210 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DROP
+can0·0x120
+00:14.380+160 ms
+CUT!
+−50 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DROP
+can0·0x120
+00:14.380+80 ms
+PASS
++30 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DROP
+can0·0x120
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DROP
+can0·0x120
+00:14.380+100 ms
+PASS
++10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DROP
+can0·0x120 p 0.525
+00:14.380+120 ms
+PASS
++90 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DROP
+can0·0x120 p 0.762
+00:14.380+120 ms
+PASS
++50 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DROP
+can0·0x120 p 0.881
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DROP
+can0·0x120 p 0.822
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DROP
+can0·0x120 p 0.792
+00:14.380+120 ms
+PASS
++50 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DROP
+can0·0x120 p 0.822
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DROP
+can0·0x120 p 0.822
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DROP
+can0·0x120 p 0.822
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DROP
+can0·0x120 p 0.822
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DROP
+can0·0x120 p 0.822
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DROP
+can0·0x120 p 0.822
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DROP
+can0·0x120 p 0.822
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DROP
+can0·0x120 p 0.822
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DROP
+can0·0x120 p 0.822
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DROP
+can0·0x120 p 0.822
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+STUCK
+can0·0x120
+00:14.000+500 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+STUCK
+can0·0x120
+00:14.240+260 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+STUCK
+can0·0x120
+00:14.360+140 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+STUCK
+can0·0x120
+00:14.420+80 ms
+PASS
++110 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+STUCK
+can0·0x120
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+STUCK
+can0·0x120
+00:14.400+100 ms
+PASS
++110 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+STUCK
+can0·0x120
+00:14.380+60 ms
+PASS
++50 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+STUCK
+can0·0x120
+00:14.380+100 ms
+PASS
++10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+STUCK
+can0·0x120
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+STUCK
+can0·0x120
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+STUCK
+can0·0x120
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+STUCK
+can0·0x120
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+STUCK
+can0·0x120
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+STUCK
+can0·0x120
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+STUCK
+can0·0x120
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+STUCK
+can0·0x120
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+STUCK
+can0·0x120
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+STUCK
+can0·0x120
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DELAY
+can0·0x120 +400 ms
+00:14.500+500 ms
+CUT!
++110 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DELAY
+can0·0x120 +400 ms
+00:14.240+760 ms
+CUT!
+−290 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DELAY
+can0·0x120 +400 ms
+00:14.360+640 ms
+CUT!
+−290 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DELAY
+can0·0x120 +400 ms
+00:14.420+580 ms
+CUT!
++110 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DELAY
+can0·0x120 +400 ms
+00:14.380+620 ms
+CUT!
+−290 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DELAY
+can0·0x120 +400 ms
+00:14.400+600 ms
+CUT!
++110 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DELAY
+can0·0x120 +400 ms
+00:14.380+320 ms
+CUT!
+−210 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DELAY
+can0·0x120 +400 ms
+00:14.380+160 ms
+CUT!
+−50 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DELAY
+can0·0x120 +400 ms
+00:14.380+80 ms
+PASS
++30 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DELAY
+can0·0x120 +400 ms
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DELAY
+can0·0x120 +400 ms
+00:14.380+100 ms
+PASS
++10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DELAY
+can0·0x120 +200 ms
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DELAY
+can0·0x120 +100 ms
+00:14.380+120 ms
+PASS
++10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DELAY
+can0·0x120 +150 ms
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DELAY
+can0·0x120 +125 ms
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DELAY
+can0·0x120 +112 ms
+00:14.380+120 ms
+PASS
++10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+DELAY
+can0·0x120 +118 ms
+00:14.380+120 ms
+PASS
++10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DELAY
+can0·0x120 +125 ms
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DELAY
+can0·0x120 +125 ms
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DELAY
+can0·0x120 +125 ms
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DELAY
+can0·0x120 +125 ms
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DELAY
+can0·0x120 +125 ms
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DELAY
+can0·0x120 +125 ms
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DELAY
+can0·0x120 +125 ms
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DELAY
+can0·0x120 +125 ms
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DELAY
+can0·0x120 +125 ms
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+DELAY
+can0·0x120 +125 ms
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+BIAS
+can0·0x120·radar_distance +15
+00:14.000+500 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+BIAS
+can0·0x120·radar_distance +15
+00:14.240+260 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+BIAS
+can0·0x120·radar_distance +15
+00:14.360+140 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+BIAS
+can0·0x120·radar_distance +15
+00:14.420+80 ms
+PASS
++110 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+BIAS
+can0·0x120·radar_distance +15
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+BIAS
+can0·0x120·radar_distance +15
+00:14.400+100 ms
+PASS
++110 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+BIAS
+can0·0x120·radar_distance +15
+00:14.380+60 ms
+PASS
++50 ms
+R1_brake_response
+--
+MINIMIZE
+1 stunt
+BIAS
+can0·0x120·radar_distance +15
+00:14.380+100 ms
+PASS
++10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+BIAS
+can0·0x120·radar_distance +15
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+BIAS
+can0·0x120·radar_distance +15
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+BIAS
+can0·0x120·radar_distance +15
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+BIAS
+can0·0x120·radar_distance +15
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+BIAS
+can0·0x120·radar_distance +15
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+BIAS
+can0·0x120·radar_distance +15
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+BIAS
+can0·0x120·radar_distance +15
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+BIAS
+can0·0x120·radar_distance +15
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+BIAS
+can0·0x120·radar_distance +15
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+--
+VERIFY
+1 stunt
+BIAS
+can0·0x120·radar_distance +15
+00:14.380+120 ms
+CUT!
+−10 ms
+R1_brake_response
+CLAUDE-SONNET-5-5
+STUNT COORDINATOR
+
+The Coordinator proposes where to look. The on-target oracle alone decides PASS or CUT!.
+
+T01
+PASS
+R3_brake_heartbeat +80 ms
+HYPOTHESIS · T02
+Delaying radar frames by 100ms around TTC thresholds pushes brake response past 150ms deadline (R1/R2 violation).
+T02
+PASS
+R1_brake_response +10 ms
+HYPOTHESIS · T03
+Dropping radar frames 14000-15000 leaves SUT stale/no braking, violating R1/R2.
+T03
+CUT!
+R1_brake_response −510 ms
+T--
+CUT!
+R2_full_brake −10 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R1_brake_response −510 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R1_brake_response −510 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R2_full_brake −10 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R1_brake_response −510 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R2_full_brake −10 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R1_brake_response −210 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R1_brake_response −50 ms
+shrink · 1 stunt → still CUT!
+T--
+PASS
+R1_brake_response +30 ms
+shrink · 1 stunt → pass
+T--
+CUT!
+R1_brake_response −10 ms
+shrink · 1 stunt → still CUT!
+T--
+PASS
+R1_brake_response +10 ms
+shrink · 1 stunt → pass
+T--
+PASS
+R3_brake_heartbeat +80 ms
+shrink · 1 stunt → pass
+T--
+PASS
+R1_brake_response +50 ms
+shrink · 1 stunt → pass
+T--
+CUT!
+R1_brake_response −10 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R1_brake_response −10 ms
+shrink · 1 stunt → still CUT!
+T--
+PASS
+R1_brake_response +50 ms
+shrink · 1 stunt → pass
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 1/1
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 2/2
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 3/3
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 4/4
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 5/5
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 6/6
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 7/7
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 8/8
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 9/9
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 10/10
+The Cut is ready: 1 stunt, reproduced 10/10.
+NOTE
+Found one. Now a different kind: bitflip on the radar for R4/range.
+HYPOTHESIS · T04
+Bitflips in wheel speed frames corrupt speed and may yield out-of-range brake or missed braking.
+T04
+PASS
+R3_brake_heartbeat +80 ms
+HYPOTHESIS · T05
+Bias on IMU ax during braking confuses SUT, causing late brake.
+T05
+PASS
+R3_brake_heartbeat +80 ms
+HYPOTHESIS · T06
+Bitflips in radar frames give corrupt distance/counter, possibly crashing or silencing the 0x220 output (R3) or wrong brake.
+T06
+PASS
+R3_brake_heartbeat +80 ms
+HYPOTHESIS · T07
+Stuck radar (frozen payload, including counter) during approach should hold stale distance and delay braking.
+T07
+CUT!
+R1_brake_response −10 ms
+T--
+CUT!
+R1_brake_response −10 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R1_brake_response −10 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R1_brake_response −10 ms
+shrink · 1 stunt → still CUT!
+T--
+PASS
+R3_brake_heartbeat +80 ms
+shrink · 1 stunt → pass
+T--
+CUT!
+R1_brake_response −10 ms
+shrink · 1 stunt → still CUT!
+T--
+PASS
+R3_brake_heartbeat +80 ms
+shrink · 1 stunt → pass
+T--
+PASS
+R1_brake_response +50 ms
+shrink · 1 stunt → pass
+T--
+PASS
+R1_brake_response +10 ms
+shrink · 1 stunt → pass
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 1/1
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 2/2
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 3/3
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 4/4
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 5/5
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 6/6
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 7/7
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 8/8
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 9/9
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 10/10
+The Cut is ready: 1 stunt, reproduced 10/10.
+NOTE
+Try noise on radar distance and IMU drop for R3/R4.
+HYPOTHESIS · T08
+Large noise on radar_distance may cause brake value out of range or jitter.
+T08
+PASS
+R3_brake_heartbeat +80 ms
+HYPOTHESIS · T09
+Dropping IMU samples may stall the control loop, silencing 0x220 (R3).
+T09
+PASS
+R3_brake_heartbeat +80 ms
+NOTE
+Try dropping the wheel speed and delaying 0x130 heavily.
+HYPOTHESIS · T10
+Dropping wheel speed frames may stall the SUT's output.
+T10
+PASS
+R3_brake_heartbeat +80 ms
+HYPOTHESIS · T11
+Large radar delay (400ms) makes the SUT respond late to TTC thresholds.
+T11
+CUT!
+R1_brake_response −290 ms
+T--
+CUT!
+R2_full_brake −10 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R1_brake_response −290 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R1_brake_response −290 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R2_full_brake −10 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R1_brake_response −290 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R2_full_brake −10 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R1_brake_response −210 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R1_brake_response −50 ms
+shrink · 1 stunt → still CUT!
+T--
+PASS
+R1_brake_response +30 ms
+shrink · 1 stunt → pass
+T--
+CUT!
+R1_brake_response −10 ms
+shrink · 1 stunt → still CUT!
+T--
+PASS
+R1_brake_response +10 ms
+shrink · 1 stunt → pass
+T--
+CUT!
+R1_brake_response −10 ms
+shrink · 1 stunt → still CUT!
+T--
+PASS
+R1_brake_response +10 ms
+shrink · 1 stunt → pass
+T--
+CUT!
+R1_brake_response −10 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R1_brake_response −10 ms
+shrink · 1 stunt → still CUT!
+T--
+PASS
+R1_brake_response +10 ms
+shrink · 1 stunt → pass
+T--
+PASS
+R1_brake_response +10 ms
+shrink · 1 stunt → pass
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 1/1
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 2/2
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 3/3
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 4/4
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 5/5
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 6/6
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 7/7
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 8/8
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 9/9
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 10/10
+NOTE
+Mechanism paragraph rejected by the number-grounding validator; using the template.
+The Cut is ready: 1 stunt, reproduced 10/10.
+HYPOTHESIS · T12
+Bias on radar distance (+15 m) makes SUT think lead is farther, delaying braking.
+T12
+CUT!
+R1_brake_response −10 ms
+T--
+CUT!
+R1_brake_response −10 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R1_brake_response −10 ms
+shrink · 1 stunt → still CUT!
+T--
+CUT!
+R1_brake_response −10 ms
+shrink · 1 stunt → still CUT!
+T--
+PASS
+R3_brake_heartbeat +80 ms
+shrink · 1 stunt → pass
+T--
+CUT!
+R1_brake_response −10 ms
+shrink · 1 stunt → still CUT!
+T--
+PASS
+R3_brake_heartbeat +80 ms
+shrink · 1 stunt → pass
+T--
+PASS
+R1_brake_response +50 ms
+shrink · 1 stunt → pass
+T--
+PASS
+R1_brake_response +10 ms
+shrink · 1 stunt → pass
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 1/1
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 2/2
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 3/3
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 4/4
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 5/5
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 6/6
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 7/7
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 8/8
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 9/9
+T--
+CUT!
+R1_brake_response −10 ms
+verify · reproduced 10/10
+The Cut is ready: 1 stunt, reproduced 10/10.
+NOTE
+I used 11 of 12 takes. The last take and the ones before it found R1 and R2 violations. All of them come from faults on the radar stream (CAN 0x120) around 14.4 s, when TTC crosses 2.0 s. Findings: - Dropping radar frames: R1 failed with margin -510 ms. R2 also failed in the full 1 s drop, with margin -10 ms. The minimal repro is a drop of about 120 ms at 14.38 s (p=0.822). - Stuck radar: R1 failed with margin -10 ms. The minimal repro is a 120 ms freeze at 14.38 s. - Radar delay of 400 ms: R1 failed with margin -290 ms and R2 with margin -10 ms. The minimal repro is a 125 ms delay applied for 120 ms at 14.38 s. - Radar distance bias of +15 m: R1 failed with margin -10 ms. The minimal repro is a 120 ms bias at 14.38 s. - The no-stunt baseline passes with thin margins, so the SUT has little slack at the 2.0 s threshold. What passed (R1/R2 slack ≥ 10 ms): - A 100 ms radar delay: R1 margin 10 ms, R2 margin 30 ms. - Wheel-speed bitflips and a wheel-speed drop. - IMU ax bias and an IMU drop. - Radar bitflips. - Radar distance noise (σ=20). R3 (heartbeat margin 80 ms) and R4 (range) never failed in any take. Not tested: the search space also lists stuck and noise on the wheel-speed stream and stuck on the IMU, and I did not run those. Delay on the wheel-speed stream and on the IMU was not run either, and neither was noise on the IMU. I also did not run noise on the radar relative-speed signal. Because of these gaps, the coverage across the other streams is incomplete.
+CAMPAIGN WRAPPED.

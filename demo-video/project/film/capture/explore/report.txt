@@ -1,0 +1,65 @@
+Skip to content
+STUNTDOUBLE
+STUNT BOARD
+SET
+targets · call sheet
+SCENES
+scenarios
+CAMPAIGNS
+fault search
+TAKES
+every run
+Host v0.1.0
+Coordinator: claude-sonnet-5-5
+Simulator: available
+CAMPAIGNS / C_3936C869EA4B / REPORT
+REPORT · aeb-highway
+Markdown
+JSON
+JUnit XML
+SIMULATED TARGET · VIRTUAL TIME
+This campaign ran in the host simulator, not on QNX. Timing figures are virtual, not real-time measurements.
+STUNTDOUBLE CAMPAIGN REPORT: AEB-HIGHWAY
+Simulated target. These takes ran in the host simulator (virtual time) with the same fault engine, oracle and SUT logic as the QNX build. They demonstrate the search, not real-time behaviour on QNX.
+FIELD	VALUE
+Campaign	c_3936c869ea4b
+Target	sim (simulated, virtual time)
+SUT	/data/stuntdouble/bin/aebd-bug
+Strategy	agent (claude-sonnet-5-5)
+Budget (search takes)	12
+Seed	7
+Status	running
+Takes run	2 (search 1, minimize 0, verify 0)
+Failing takes	0
+Findings	0
+Search takes to first failure	—
+FINDINGS
+
+No requirement violation was found within the budget.
+
+TAKES
+#	PURPOSE	STUNTS	VERDICT	WORST MARGIN (MS)	HYPOTHESIS
+1	baseline	—	PASS	80	Baseline: no stunts.
+2	search	DROP can0 0x120 @ 13.80s for 700 ms	RUNNING	—	Dropping radar frames 0x120 around TTC 2.0 delays brake onset, violating R1/R2.
+EVIDENCE
+
+Every number above comes from stored take results (sd campaign show / the SQLite database). Narrative written by the Stunt Coordinator is checked by a number-grounding validator before it is included.
+
+Timebase: virtual (simulator). No release-lateness numbers exist for simulated takes.
+
+EVIDENCE
+Every row is a stored take. Same sha256 → byte-identical input stream.
+TAKE	PURPOSE	STUNTS	VERDICT	WORST MARGIN	STREAM SHA256
+T01	BASELINE	—	
+PASS
+	+80 ms	
+7d9f3a434c…
+Copy
+
+T02	SEARCH	
+DROP
+can0·0x120
+00:13.800+700 ms
+	
+ROLLING
+	—	—

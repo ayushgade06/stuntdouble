@@ -1,0 +1,70 @@
+Skip to content
+STUNTDOUBLE
+STUNT BOARD
+SET
+targets · call sheet
+SCENES
+scenarios
+CAMPAIGNS
+fault search
+TAKES
+every run
+Host v0.1.0
+Coordinator: claude-sonnet-5-5
+Simulator: available
+STAGE · TARGETS AND CALL SHEET
+THE SET
+CALL SHEET
+
+Start a campaign: the Stunt Coordinator searches for the fault that breaks your app.
+
+SCENE
+aeb-highway · 20.0 s · physics-generated
+aeb-urban · 14.0 s · physics-generated
+tilt-guard · 14.0 s · physics-generated
+TARGET
+sim · SIMULATED (virtual time) · online
+SYSTEM UNDER TEST
+Scene default (/data/stuntdouble/bin/aebd)
+/data/stuntdouble/bin/aebd
+/data/stuntdouble/bin/aebd-bug
+/data/stuntdouble/bin/tiltalarm
+/data/stuntdouble/bin/tiltalarm-bug
+STRATEGY
+Stunt Coordinator
+Random
+BUDGET · TAKES
+SEED
+
+Simulated target. Takes run in the host simulator on virtual time — not on QNX. Results are labelled as such everywhere.
+
+The Coordinator (claude-sonnet-5-5) states a hypothesis before each take. The oracle — not the AI — decides pass or fail.
+
+Start campaign
+RECENT CAMPAIGNS
+All campaigns
+CAMPAIGN	SCENE	TARGET	STRATEGY	TAKES	CUT!S	CUTS	STATUS	STARTED
+c_3936c869ea	aeb-highway	simSIM	agent	1/12	0	0	ROLLING	09 Dec, 22:35
+TARGETS
+1/1 online
+sim
+Ping
+SIMULATED TARGET · VIRTUAL TIME
+ADDRESS
+127.0.0.1:7358
+RTT
+2.3 ms
+CPUS
+12
+LAST SEEN
+09 Dec, 22:35
+DEVICES
+/dev/stuntdouble/can0
+/dev/stuntdouble/imu0
+/dev/stuntdouble/ctl
+SUT ALLOWLIST
+/data/stuntdouble/bin/aebd
+/data/stuntdouble/bin/aebd-bug
+/data/stuntdouble/bin/tiltalarm
+/data/stuntdouble/bin/tiltalarm-bug
+Add target

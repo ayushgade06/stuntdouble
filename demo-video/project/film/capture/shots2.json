@@ -1,0 +1,6 @@
+[
+ {"name":"hook","route":"#/takes/t_f66ed1373e5a","wait":7000,"boxes":{"cut":"CUT!","legend":"css:.tl-key","tl":"css:.tl-panel","sim":"This take ran in the host simulator"}},
+ {"name":"cutStuck","route":"#/campaigns/c_ad7371cd5c46","scrollTo":"[aria-labelledby=\"cut-f_cdc73d341eba\"]","offset":40,"boxes":{"card":"css:[aria-labelledby=\"cut-f_cdc73d341eba\"]","repro":"css:[aria-labelledby=\"cut-f_cdc73d341eba\"] .cut-repro","sentence":"css:[aria-labelledby=\"cut-f_cdc73d341eba\"] .cut-sentences","chip":"css:[aria-labelledby=\"cut-f_cdc73d341eba\"] .chips","foot":"css:[aria-labelledby=\"cut-f_cdc73d341eba\"] .cut-foot .row"}},
+ {"name":"minimizer","route":"#/campaigns/c_ad7371cd5c46","scrollTo":".minimizer","offset":40,"boxes":{"panel":"css:.minimizer","steps":"css:.mz-steps","verify":"css:.mz-verify"}},
+ {"name":"camp","route":"#/campaigns/c_ad7371cd5c46","full":true,"boxes":{"summary":"4 cuts","coord":"css:#coord","hyp":"css:.clog-hyp","strategy":"css:.cut-card"}}
+]

@@ -1,0 +1,101 @@
+Skip to content
+StuntDouble
+Real-time testing workbench
+Workbench
+Overview
+Scenes
+Campaigns
+1
+Takes
+The Cuts
+4
+Evidence
+Benchmark
+Learn
+Architecture
+Codelab: Fake a sensor
+System
+Targets
+Host
+v0.1.0
+Coordinator:
+claude-sonnet-5-5
+Simulator: built
+Codelab: Fake a sensor
+Live host
+Simulated target
+Jump to…
+Ctrl K
+Codelab · intermediate · QEMU
+Fake a sensor
+
+write a QNX 8.0 resource manager that replays IMU data with timer pulses
+
+0/11 done · 46 min total
+1
+Overview
+3:00
+2
+How it fits together
+4:00
+3
+Set up the target and a build loop
+6:00
+4
+Step 1: Attach /dev/fakeimu
+5:00
+5
+Step 2: Replay a table with timer pulses
+6:00
+6
+Step 3: Block the reader until a sample is due
+7:00
+7
+Step 4: Let go of readers on Ctrl-C and close
+4:00
+8
+Step 5: Support select() and poll()
+3:00
+9
+Step 6: Write a client that can't tell it's fake
+5:00
+10
+Step 7: The production version, StuntDouble's sdd
+2:00
+11
+Wrap-up
+1:00
+Step 1 of 11
+3:00
+About 46 min left
+draft
+Overview
+Honesty note. This codelab was written against the QNX SDP 8.0 documentation without access to an SDP, so the code has not been compiled or run by the authors. Every API was checked against the 8.0 reference pages; the few points we could not confirm are listed in Verification notes. The expected output shown is what the program prints; verify it on your target. We show no timing numbers: measure them yourself.
+
+Your application reads an IMU from /dev/imu0. You want to test it against a recorded drive, or a tilt you can't safely reproduce, without the board. On QNX this is easy: a resource manager is an ordinary process that owns a path. If you own /dev/fakeimu, your application's open(), read() and select() calls become messages to your process, and you decide what to answer and when.
+
+In this codelab you build fakeimu, about 200 lines of C in one file. It:
+
+attaches /dev/fakeimu and uses the iofunc defaults for everything it doesn't care about,
+replays a table of IMU samples at their recorded timestamps, driven by a CLOCK_MONOTONIC timer that delivers a pulse,
+makes read() block until the next sample is due, by keeping the client's receive ID and calling MsgReply() later,
+handles Ctrl-C on a blocked reader, and supports select()/poll().
+
+You'll also write a small client, a tilt monitor, that can't tell the device is fake.
+
+What you'll learn
+The resource manager skeleton: dispatch_create(), iofunc_func_init(), iofunc_attr_init(), resmgr_attach(), and the dispatch loop
+Pulses from a timer to your own dispatch channel: pulse_attach(), message_connect(), SIGEV_PULSE_INIT(), timer_create(), timer_settime(TIMER_ABSTIME)
+Deferred replies: _RESMGR_NOREPLY now, MsgReply() later
+Unblock and close handling: io_unblock, io_close_ocb, MsgError()
+select()/poll() support: io_notify, iofunc_notify(), iofunc_notify_trigger()
+What you'll need
+QNX SDP 8.0 on a Linux host (a free non-commercial license works), with qcc and mkqnximage
+A QNX 8.0 target. This codelab uses an x86_64 QEMU image built with mkqnximage. A Raspberry Pi or an aarch64 image works too; only the compiler variant changes.
+Basic C and a terminal. You don't need prior resource manager experience.
+
+The finished server is in fakeimu.c, next to this file.
+
+Done, next: How it fits together
+
+Found a problem? Report it

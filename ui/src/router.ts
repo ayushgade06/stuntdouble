@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 // Hash router: "#/campaigns/c_01/report" → ["campaigns", "c_01", "report"]. Hash routing keeps the
-// FastAPI static mount trivial (no SPA fallback needed).
+// FastAPI static mount and the static replay trivial (no SPA fallback needed).
 const parse = () => location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean).map(decodeURIComponent)
 
 export function useRoute(): string[] {

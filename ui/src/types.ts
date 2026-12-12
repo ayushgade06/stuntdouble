@@ -137,7 +137,8 @@ export interface Take {
   purpose: Purpose
   index: number
   stunts: Stunt[]
-  seed: number
+  /** 64-bit: arrives as a string when it exceeds JS integer precision (see parseJson). */
+  seed: number | string
   sut: string | null
   hypothesis: string | null
   verdict: Verdict | null
@@ -188,7 +189,7 @@ export interface CampaignSummary {
 }
 
 export interface MinimizeStep {
-  phase: 'ddmin' | 'shrink' | 'verify'
+  phase: 'found' | 'ddmin' | 'shrink' | 'verify'
   n_stunts: number
   stunts: Stunt[]
   take_id: string | null

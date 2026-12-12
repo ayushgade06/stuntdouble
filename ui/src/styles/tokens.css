@@ -1,63 +1,90 @@
-/* Design tokens — "a film set at night" (§20). Accents carry meaning; neutrals do the rest. */
+/* StuntDouble design tokens. Colour is semantic: every hue means exactly one thing.
+   amber = a stunt (injected fault) · cyan = telemetry · green = PASS · red = CUT!/FAIL · violet = the AI Stunt Coordinator */
 :root {
-  /* surfaces */
-  --bg: #0f0f10;
-  --bg-sunk: #0a0a0b;
-  --panel: #18181b;
-  --panel-2: #1e1e22;
-  --panel-3: #26262b;
-  --line: #2a2a30;
-  --line-strong: #3b3b42;
+  color-scheme: dark;
 
-  /* text (all ≥ 4.5:1 on --panel) */
-  --text: #ededed;
-  --text-2: #b4b4bc;
-  --text-3: #8e8e97;
+  /* surfaces: graphite, slightly cool */
+  --bg: #0d0f12;
+  --bg-sunk: #090b0d;
+  --surface: #14171c;
+  --surface-2: #1a1e24;
+  --surface-3: #222730;
+  --line: #232830;
+  --line-2: #2f3540;
+  --line-3: #414957;
+
+  /* text: all ≥ 4.5:1 on --surface */
+  --tx: #e6e8eb;
+  --tx-2: #a6adb8;
+  --tx-3: #7f8794;
 
   /* meaning */
-  --hazard: #ffc400; /* stunts */
-  --cut: #ff3b30;    /* violations */
-  --take: #2bd576;   /* pass */
-  --on-accent: #0b0b0c;
-  --hazard-dim: rgb(255 196 0 / 0.1);
-  --cut-dim: rgb(255 59 48 / 0.12);
-  --take-dim: rgb(43 213 118 / 0.1);
+  --amber: #f5a524;
+  --amber-ink: #1a1203;
+  --amber-dim: rgb(245 165 36 / 0.12);
+  --amber-line: rgb(245 165 36 / 0.45);
+  --cyan: #5cc8e8;
+  --cyan-dim: rgb(92 200 232 / 0.12);
+  --pass: #3dd68c;
+  --pass-dim: rgb(61 214 140 / 0.12);
+  --fail: #f2555a;
+  --fail-dim: rgb(242 85 90 / 0.13);
+  --crash: #e4589b;
+  --crash-dim: rgb(228 88 155 / 0.13);
+  --invalid: #8d96a3;
+  --ai: #a78bfa;
+  --ai-dim: rgb(167 139 250 / 0.12);
+  --ai-line: rgb(167 139 250 / 0.4);
 
-  /* signals on the timeline */
-  --sig-truth: #8e8e97;
-  --sig-sensed: #ededed;
-  --sig-alt: #9cc3ff;
+  /* chart series */
+  --sig-truth: #7f8794;
+  --sig-1: #5cc8e8;
+  --sig-2: #e6e8eb;
+  --sig-3: #9db4ff;
+  --grid: #1f242b;
 
   /* type */
   --f-ui: 'IBM Plex Sans', system-ui, sans-serif;
   --f-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
-  --f-head: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --fs-xs: 11px;
-  --fs-sm: 12px;
-  --fs-md: 13px;
-  --fs-lg: 15px;
+  --f-stamp: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
   --fs-xl: 20px;
-  --fs-2xl: 28px;
-  --fs-3xl: 40px;
+  --fs-2xl: 26px;
+  --fs-3xl: 34px;
 
-  /* shape & space */
-  --r1: 2px;
-  --r2: 4px;
-  --r3: 6px;
-  --s1: 4px;
-  --s2: 8px;
-  --s3: 12px;
-  --s4: 16px;
-  --s5: 24px;
-  --s6: 32px;
-  --rail-w: 212px;
-  --drawer-w: 360px;
-  --gutter: 64px; /* timeline y-axis width; HTML lanes align to it */
-  --focus: 0 0 0 2px var(--bg), 0 0 0 4px #ededed;
+  /* shape: radius grows with the size of the thing */
+  --r-xs: 3px;
+  --r-sm: 5px;
+  --r: 8px;
+  --r-lg: 12px;
 
-  /* patterns */
-  --hazard-stripes: repeating-linear-gradient(-45deg, var(--hazard) 0 7px, #000 7px 14px);
-  --clapstick: repeating-linear-gradient(-60deg, #ededed 0 16px, #0f0f10 16px 32px);
+  /* space */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  --side-w: 232px;
+  --top-h: 52px;
+  --page-max: 1440px;
+
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--cyan);
+  --shadow-pop: 0 16px 40px -12px rgb(0 0 0 / 0.7), 0 0 0 1px var(--line-2);
+  --hatch: repeating-linear-gradient(-45deg, var(--amber) 0 5px, transparent 5px 10px);
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 120ms;
+  --t: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t: 0ms; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }

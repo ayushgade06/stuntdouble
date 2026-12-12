@@ -1,0 +1,144 @@
+Skip to content
+StuntDouble
+Real-time testing workbench
+Workbench
+Overview
+Scenes
+Campaigns
+1
+Takes
+The Cuts
+4
+Evidence
+Benchmark
+Learn
+Architecture
+Codelab: Fake a sensor
+System
+Targets
+Host
+v0.1.0
+Coordinator:
+claude-sonnet-5-5
+Simulator: built
+Overview
+Live host
+Simulated target
+Jump to…
+Ctrl K
+Break the scenario.
+Find the failure.
+Ship the fix.
+
+StuntDouble replays recorded or generated sensor and CAN data into an unmodified QNX 8.0 application through the device paths it already reads, injects stunts below it, and lets a deterministic oracle judge every take. An AI Stunt Coordinator hunts for failures; delta debugging shrinks each one into The Cut.
+
+Open the latest Cut
+How it works
+CUT!
+aeb-highway-r1-brake-response-0168ef
+Bias can0 frame 0x120 signal radar_distance by 15 for 120 ms from 00:14.380.
+
+breaks R1_brake_response on aeb-highway.
+
+BIAS
+can0 0x120 radar_distance +15
+00:14.380+120 ms
+Stunt time
+1.0 s → 120 ms
+Stunts
+1 → 1
+Reproduced
+10/10
+$
+sd take run aeb-highway-r1-brake-response-0168ef --target sim --sut /data/stuntdouble/bin/aebd-bug --seed 4386711334643511558
+7
+Scenes
+YAML worlds
+1
+Campaigns
+budgeted searches
+121
+Takes
+replays, all purposes
+81
+CUT! takes
+requirement violated
+4
+The Cuts
+minimised failures
+40/40
+Verification runs
+reproduced the failure
+Recent campaigns
+All campaigns
+aeb-highway
+c_ad7371cd5c46
+Stunt Coordinator · claude-sonnet-5-5
+09 Dec, 17:10
+SIM · virtual time
+11/12 search takes
+4 Cuts
+Finished
+Oracle verdicts by take purpose
+
+Minimise and verify takes are meant to fail: they confirm a Cut still breaks the requirement.
+
+baseline
+1
+search
+7
+4
+minimize
+18
+31
+verify
+40
+manual
+12
+6
+2
+PASS
+CUT!
+CRASH
+INVALID / ERROR
+Latest takes
+All takes
+CUT!
+t_b1f110af170d aeb-highway-r1-brake-response-341eba
+manual
+10 Dec, 19:36
+PASS
+t_ef4e27961bdb aeb-highway-r1-brake-response-341eba
+manual
+10 Dec, 19:36
+ERROR
+t_fff666ca0956 aeb-highway-r1-brake-response-341eba
+manual
+10 Dec, 19:36
+ERROR
+t_450fba03ffd2 aeb-highway-r1-brake-response-341eba
+manual
+10 Dec, 19:36
+CUT!
+t_64696fc2e32b aeb-highway-r1-brake-response-0168ef
+manual
+09 Dec, 17:11
+PASS
+t_d2b7c57dc9e9 aeb-highway-r1-brake-response-0168ef
+manual
+09 Dec, 17:11
+CUT!
+t_d08864138992 aeb-highway-r1-brake-response-0168ef
+manual
+09 Dec, 17:11
+What is real, and what is pending
+Host, campaign engine, AI coordinator, ddmin, reports
+Implemented and tested (pytest, plus C unit tests for the shared core).
+Simulated target
+Same protocol, C fault engine, oracle and SUT logic as the daemon, in virtual time. Every result here comes from it.
+QNX daemon sdd, sdctl, QNX image
+Builds with QNX SDP 8.0 qcc for x86_64 and aarch64le; not yet run on QNX (no target booted).
+Who decides
+The oracle decides every verdict and ddmin produces every Cut. The AI only proposes experiments; numbers in its prose are checked against stored results.
+sim
+SIM · virtual time

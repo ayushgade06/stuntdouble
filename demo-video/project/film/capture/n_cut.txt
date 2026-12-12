@@ -1,0 +1,282 @@
+Skip to content
+StuntDouble
+Real-time testing workbench
+Workbench
+Overview
+Scenes
+Campaigns
+1
+Takes
+The Cuts
+4
+Evidence
+Benchmark
+Learn
+Architecture
+Codelab: Fake a sensor
+System
+Targets
+Host
+v0.1.0
+Coordinator:
+claude-sonnet-5-5
+Simulator: built
+The Cuts
+Live host
+Simulated target
+Jump to…
+Ctrl K
+The Cuts
+aeb-highway-r1-brake-response-341eba
+CUT!
+Requirement violated: R1_brake_response
+SIM · virtual time
+STUCK can0 0x120 for 120 ms breaks R1_brake_response.
+
+Requirement when true_ttc < 2.0, brake >= 0.4 within 150 ms
+
+Freeze can0 frame 0x120 at its last value for 120 ms from 00:14.380.
+
+Replay it: one command, exact seed
+$
+sd take run aeb-highway-r1-brake-response-341eba --target sim --sut /data/stuntdouble/bin/aebd-bug --seed 4544842636634219524
+Download regression scene
+Scene file on host
+Campaign JUnit
+Original failing take
+Reproduced, same seed
+10/10
+Every verification run failed the same way.
+Stunts
+1 → 1
+Stunt time
+1.0 s → 120 ms (88% shorter)
+Accepted reductions
+4 each a real take that still failed
+Campaign
+c_ad7371cd5c46
+Simulated target, virtual time. This Cut ran in the host simulator: same protocol, fault engine, oracle and SUT logic as the QNX daemon, but not on QNX. Timing figures are virtual, not real-time measurements.
+From a failing take to the smallest one that still fails
+
+ddmin removes stunts, then binary-searches start, end and magnitude. Every row is a stored take; the oracle judged each.
+
+ddmin · minimises
+00
+Found by search
+stuck 1.0 s
+00:13.500+1000
+CUT!
+01
+Shrunk window
+stuck 500 ms
+00:14.000+500
+CUT!
+02
+Shrunk window
+stuck 260 ms
+00:14.240+260
+CUT!
+03
+Shrunk window
+stuck 140 ms
+00:14.360+140
+CUT!
+04
+The Cut
+stuck 120 ms
+00:14.380+120
+CUT!
+00:13.500
+00:14.500
+Then: 10× verification of the final row with the same seed
+10/10 reproduced
+Telemetry around the violation
+
+Same scene, same window. Toggle between the take the search found and the minimal take.
+
+Original failure
+The Cut
+STUCK
+can0 0x120
+00:14.380+120 ms
+→ R1_brake_response margin −10 ms at 00:14.510
+Open take
+truth (hidden from the SUT)
+what the SUT reads or sends
+stunt window
+violation
+00:12.000 to 00:16.000
+Show whole take
+00:12
+00:12
+00:13
+00:13
+00:14
+00:14
+00:15
+00:15
+00:16
+stunts
+#0 STUCK can0 0x120 @ 14.38s for 120 ms
+distance
+true_distance
+—
+radar_distance
+—
+speed
+radar_rel_speed
+—
+wheel_speed
+—
+counter
+radar_counter
+—
+ax
+imu_ax
+—
+brake
+brake
+—
+ttc
+true_ttc
+—
+CUT!
+R1_brake_response
+CUT! 00:14.510
+R1_brake_response: violated at 00:14.510
+PASS
+R2_full_brake
+R2_full_brake: pass
+PASS
+R3_brake_heartbeat
+R3_brake_heartbeat: pass
+PASS
+R4_brake_range
+R4_brake_range: pass
+Likely mechanism
+Written by the Stunt Coordinator
+
+The minimal scenario freezes CAN ID 288 (the radar frame, judging by the hypothesis) on can0 from 14380 ms for 120 ms, so it ends at 14500 ms. During that window the SUT likely keeps acting on a stale distance, so the brake command is not raised when true_ttc drops below 2.0. R1 requires brake >= 0.4 within 150 ms. The observed latency was 160 ms, giving a margin of -10 ms, and the first violation was logged at 14510 ms. Because the frozen frames include the counter, the SUT probably cannot tell the data is stale and has no fallback. R2 still passed with a margin of 130 ms, so the brake does respond once fresh data returns, just too late for R1. All 10 of 10 repros failed, so the effect is deterministic, and the shrink from 1000 ms to 120 ms shows that a short freeze is enough.
+
+An explanation, not evidence. Before publication, a grounding validator replaces any paragraph whose numbers are not in the stored take results. The verdict above comes from the oracle alone.
+
+Replayed against each build
+/data/stuntdouble/bin/aebd
++70 ms
+PASS
+/data/stuntdouble/bin/aebd-bug
+−10 ms
+CUT!
+C:/Program Files/Git/data/stuntdouble/bin/aebd
+—
+ERROR
+C:/Program Files/Git/data/stuntdouble/bin/aebd-bug
+—
+ERROR
+
+Latest manual replay of this Cut's scene per SUT, with the recorded seed. Verdicts from the oracle.
+
+The regression scene
+Commit this file; sd take run fails until the bug is fixed.
+aeb-highway-r1-brake-response-341eba.scene.yaml
+Download
+Copy
+# The Cut — found by StuntDouble campaign c_ad7371cd5c46 (agent) on target sim (simulated, virtual time).
+# Violates R1_brake_response; reproduced 10/10 with SUT /data/stuntdouble/bin/aebd-bug, take seed 4544842636634219524.
+# Minimal stunts: STUCK can0 0x120 @ 14.38s for 120 ms
+name: aeb-highway
+description: Ego at 80 km/h follows a lead car 45 m ahead that brakes at 6 m/s² at t=12 s.
+duration_s: 20
+seed: 42
+source:
+  generator: drive
+  params:
+    ego_kmh: 80
+    lead_decel_mps2: 6.0
+    gap_m: 45
+    brake_at_s: 12
+channels:
+  can0: can
+  imu0: imu
+signals:
+  radar_distance:
+    can_rx: 0x120
+    start_bit: 0
+    len: 16
+    scale: 0.01
+  radar_rel_speed:
+    can_rx: 0x120
+    start_bit: 16
+    len: 16
+    scale: 0.01
+    signed: true
+  radar_counter:
+    can_rx: 0x120
+    start_bit: 32
+    len: 8
+  wheel_speed:
+    can_rx: 0x130
+    start_bit: 0
+    len: 16
+    scale: 0.01
+  imu_ax:
+    imu: ax
+  brake:
+    can_tx: 0x220
+    start_bit: 0
+    len: 8
+    scale: 0.004
+  true_distance:
+    truth: distance
+  true_ttc:
+    truth: ttc
+sut:
+  path: /data/stuntdouble/bin/aebd
+  prio: 40
+  spec: specs/aebd.md
+properties:
+- name: R1_brake_response
+  type: response
+  trigger: true_ttc < 2.0
+  expect: brake >= 0.4
+  within_ms: 150
+- name: R2_full_brake
+  type: response
+  trigger: true_ttc < 1.2
+  expect: brake >= 0.9
+  within_ms: 150
+- name: R3_brake_heartbeat
+  type: max_gap
+  source:
+    can_tx: 0x220
+  gap_ms: 100
+  after_ms: 500
+- name: R4_brake_range
+  type: bound
+  signal: brake
+  min: 0
+  max: 1
+stunts:
+- type: stuck
+  channel: can0
+  can_id: 0x120
+  start_ms: 14380.0
+  duration_ms: 120.0
+search_space:
+  types:
+  - drop
+  - stuck
+  - noise
+  - delay
+  - bitflip
+  - bias
+  window_ms:
+  - 8000
+  - 16000
+  duration_ms:
+  - 10
+  - 1000
+
+drop
+Cut 2 of 4 in this campaign
+delay

@@ -1,0 +1,105 @@
+Skip to content
+STUNTDOUBLE
+STUNT BOARD
+SET
+targets · call sheet
+SCENES
+scenarios
+CAMPAIGNS
+fault search
+TAKES
+every run
+Host v0.1.0
+Coordinator: claude-sonnet-5-5
+Simulator: available
+CAMPAIGN C_AD7371CD5C / T_A4725A92D423
+SCENE aeb-highway · TAKE 07
+PURPOSE
+SEARCH
+ROLL
+sim SIMULATED TARGET · VIRTUAL TIME
+SEED
+4544842636634219500
+SUT
+/data/stuntdouble/bin/aebd-bug
+ROLLED
+09 Dec, 17:10
+LENGTH
+92 ms
+CUT!
+SIMULATED TARGET · VIRTUAL TIME
+This take ran in the host simulator, not on QNX. Timing figures are virtual, not real-time measurements.
+COORDINATOR HYPOTHESIS
+“Stuck radar (frozen payload, including counter) during approach should hold stale distance and delay braking.”
+TIMELINE
+truth (hidden from SUT)
+what the SUT sees / sends
+stunt window
+violation
+00:00
+00:05
+00:10
+00:15
+00:20
+STUNTS
+#0 STUCK can0 0x120 @ 13.50s for 1000 ms
+DISTANCE
+t--true_distance—radar_distance—
+SPEED
+radar_rel_speed—wheel_speed—
+COUNTER
+radar_counter—
+AX
+imu_ax—
+BRAKE
+brake—
+TTC
+true_ttc—
+CUT!
+R1_brake_response
+CUT! 00:14.510
+R1_brake_response: violated at 00:14.510
+PASS
+R2_full_brake
+R2_full_brake: pass
+PASS
+R3_brake_heartbeat
+R3_brake_heartbeat: pass
+PASS
+R4_brake_range
+R4_brake_range: pass
+RELEASE LATENESS
+Virtual time — no real-time measurement.
+RECORDS RELEASED
+7,003
+DROPPED
+0
+INJECTED
+0
+SUT EXIT
+terminated
+INPUT STREAM SHA256
+8e7f67a57c80…
+Copy
+PROPERTIES · ORACLE VERDICTS
+PROPERTY	TYPE	VERDICT	MARGIN	LATENCY	FIRST VIOLATION	TRIGGERS	VIOLATIONS
+R1_brake_response	RESPONSE	
+CUT!
+	−10 ms	160 ms	00:14.510	1	1
+R2_full_brake	RESPONSE	
+PASS
+	+130 ms	20 ms	—	1	0
+R3_brake_heartbeat	MAX_GAP	
+PASS
+	+80 ms	—	—	0	0
+R4_brake_range	BOUND	
+PASS
+	+0	—	—	0	0
+STUNTS
+1 injected
+#0
+STUCK
+can0·0x120
+00:13.500+1.0 s
+
+Freeze can0 frame 0x120 at its last value for 1.0 s from 00:13.500.

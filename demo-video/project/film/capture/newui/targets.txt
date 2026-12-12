@@ -1,0 +1,54 @@
+Skip to content
+StuntDouble
+Real-time testing workbench
+Workbench
+Overview
+Scenes
+Campaigns
+1
+Takes
+The Cuts
+4
+Evidence
+Benchmark
+Learn
+Architecture
+Codelab: Fake a sensor
+System
+Targets
+Host
+v0.1.0
+Coordinator:
+claude-sonnet-5-5
+Simulator: built
+Targets
+Live host
+Simulated target
+Jump to…
+Ctrl K
+System
+Targets
+Targets
+
+Where takes run: a QNX 8.0 machine running the sdd daemon, or the host simulator, which speaks the same bridge protocol in virtual time.
+
+1/1 online
+sim
+SIM · virtual time
+Ping
+Address
+127.0.0.1:8360
+RTT
+36.3 ms
+CPUs
+12
+Last seen
+11 Dec, 22:32
+Devices
+/dev/stuntdouble/can0 /dev/stuntdouble/imu0 /dev/stuntdouble/ctl
+SUT allowlist
+/data/stuntdouble/bin/aebd
+/data/stuntdouble/bin/aebd-bug
+/data/stuntdouble/bin/tiltalarm
+/data/stuntdouble/bin/tiltalarm-bug
+Add target

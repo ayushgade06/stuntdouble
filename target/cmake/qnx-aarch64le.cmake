@@ -10,7 +10,7 @@ set(CMAKE_SYSTEM_PROCESSOR aarch64le)
 set(QNX_HOST   "$ENV{QNX_HOST}")
 set(QNX_TARGET "$ENV{QNX_TARGET}")
 # CMake's QNX support passes CMAKE_C_COMPILER_TARGET to qcc as -V<target>.
-set(CMAKE_C_COMPILER "${QNX_HOST}/usr/bin/qcc")
+set(CMAKE_C_COMPILER "${QNX_HOST}/usr/bin/qcc${CMAKE_HOST_EXECUTABLE_SUFFIX}")
 set(CMAKE_C_COMPILER_TARGET gcc_ntoaarch64le)
 set(CMAKE_SYSROOT "${QNX_TARGET}")
 set(CMAKE_FIND_ROOT_PATH "${QNX_TARGET}" "${QNX_TARGET}/aarch64le")
